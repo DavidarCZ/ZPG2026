@@ -16,7 +16,7 @@ void App::run()
 
 	const char* vertex_shader =
 		"#version 330\n"
-		"layout(location=0) in vec3 vp;"
+		"layout(location=0) in vec vp;"
 		"void main () {"
 		"     gl_Position = vec4 (vp, 1.0);"
 		"}";
@@ -102,6 +102,7 @@ void App::run()
 		glGetProgramInfoLog(shaderProgram, infoLogLength, NULL, strInfoLog);
 		fprintf(stderr, "Linker failure: %s\n", strInfoLog);
 		delete[] strInfoLog;
+		exit(EXIT_FAILURE);
 	}
 
 
@@ -152,4 +153,14 @@ void App::printVersionInfo()
 	int major, minor, revision;
 	glfwGetVersion(&major, &minor, &revision);
 	printf("Using GLFW %i.%i.%i\n", major, minor, revision);
+}
+
+void App::init()
+{
+	// Initialization
+}
+
+void App::loop()
+{
+	// Main loop
 }

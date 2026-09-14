@@ -30,5 +30,7 @@ class App
 		void setCallbacks(GLFWwindow* window);
 		void forceVersion();
 		void printVersionInfo();
+		void init();
+		void loop();
 };
 
