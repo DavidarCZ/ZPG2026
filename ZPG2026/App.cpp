@@ -8,15 +8,20 @@ App::App()
 void App::run()
 {
 
+	// Rectangle as two triangles (6 vertices)
 	float points[] = {
-	0.0f, 0.5f, 0.0f,
-	0.5f, -0.5f, 0.0f,
-   -0.5f, -0.5f, 0.0f
+		-0.5f,  0.5f, 0.0f, // top-left
+		-0.5f, -0.5f, 0.0f, // bottom-left
+		 0.5f, -0.5f, 0.0f, // bottom-right
+
+		-0.5f,  0.5f, 0.0f, // top-left
+		 0.5f, -0.5f, 0.0f, // bottom-right
+		 0.5f,  0.5f, 0.0f  // top-right
 	};
 
 	const char* vertex_shader =
 		"#version 330\n"
-		"layout(location=0) in vec vp;"
+		"layout(location=0) in vec3 vp;"
 		"void main () {"
 		"     gl_Position = vec4 (vp, 1.0);"
 		"}";
@@ -26,7 +31,7 @@ void App::run()
 		"#version 330\n"
 		"out vec4 fragColor;"
 		"void main () {"
-		"     fragColor = vec4 (0.5, 0.0, 0.5, 1.0);"
+		"     fragColor = vec4 (1, 1, 0, 1.0);"
 		"}";
 
 	GLFWwindow* window;
@@ -111,8 +116,8 @@ void App::run()
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 		glUseProgram(shaderProgram);
 		glBindVertexArray(VAO);
-		// draw triangles
-		glDrawArrays(GL_TRIANGLES, 0, 3); //mode,first,count
+		// draw rectangle using two triangles
+		glDrawArrays(GL_TRIANGLES, 0, 6); //mode,first,count
 		// update other events like input handling
 		glfwPollEvents();
 		// put the stuff we’ve been drawing onto the display
