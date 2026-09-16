@@ -2,7 +2,7 @@
 
 App::App()
 {
-
+	this->window = new Window();
 }
 
 void App::run()
@@ -34,40 +34,15 @@ void App::run()
 		"     fragColor = vec4 (1, 1, 0, 1.0);"
 		"}";
 
-	GLFWwindow* window;
-	glfwSetErrorCallback(error_callback);
-	if (!glfwInit()) {
-		fprintf(stderr, "ERROR: could not start GLFW3\n");
-		exit(EXIT_FAILURE);
-	}
-
-	//inicializace konkretni verze
-	//this->forceVersion();
-
-
-	window = glfwCreateWindow(800, 600, "ZPG", NULL, NULL);
-	if (!window) {
-		glfwTerminate();
-		exit(EXIT_FAILURE);
-	}
-
-	glfwMakeContextCurrent(window);
-	glfwSwapInterval(1);
-
-	// start GLEW extension handler
-	glewExperimental = GL_TRUE;
-	glewInit();
+	this->init();
 
 	// Sets the key callback
-	this->setCallbacks(window);
+	this->window->setCallbacks();
 
 	// get version info
 	this->printVersionInfo();
 
-	int width, height;
-	glfwGetFramebufferSize(window, &width, &height);
-	float ratio = width / (float)height;
-	glViewport(0, 0, width, height);
+	this->window->setViewportFromFramebuffer();
 
 
 	//create and compile shaders
@@ -111,7 +86,8 @@ void App::run()
 	}
 
 
-	while (!glfwWindowShouldClose(window)) {
+
+	while (!this->window->shouldClose()) {
 		// clear color and depth buffer
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 		glUseProgram(shaderProgram);
@@ -121,31 +97,21 @@ void App::run()
 		// update other events like input handling
 		glfwPollEvents();
 		// put the stuff we’ve been drawing onto the display
-		glfwSwapBuffers(window);
+		this->window->swapBuffers();
 	}
 
-	glfwDestroyWindow(window);
+	this->window->destroyWindow();
 
 	glfwTerminate();
 	exit(EXIT_SUCCESS);
 }
 
-void App::setCallbacks(GLFWwindow* window)
+void App::forceVersion(int major, int minor, bool forwardCompatible, bool isCore)
 {
-	glfwSetKeyCallback(window, key_callback);
-	glfwSetCursorPosCallback(window, cursor_callback);
-	glfwSetMouseButtonCallback(window, button_callback);
-	glfwSetWindowFocusCallback(window, window_focus_callback);
-	glfwSetWindowIconifyCallback(window, window_iconify_callback);
-	glfwSetWindowSizeCallback(window, window_size_callback);
-}
-
-void App::forceVersion()
-{
-	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
-	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
-	glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
-	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, major);
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, minor);
+	glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, forwardCompatible ? GL_TRUE : GL_FALSE);
+	glfwWindowHint(GLFW_OPENGL_PROFILE, isCore ? GLFW_OPENGL_CORE_PROFILE : GLFW_OPENGL_COMPAT_PROFILE);
 }
 
 void App::printVersionInfo()
@@ -162,10 +128,30 @@ void App::printVersionInfo()
 
 void App::init()
 {
-	// Initialization
+	glfwSetErrorCallback(error_callback);
+	if (!glfwInit()) {
+		fprintf(stderr, "ERROR: could not start GLFW3\n");
+		exit(EXIT_FAILURE);
+	}
+
+	//initialize concrete version
+	//this->forceVersion(3, 3, true, true);
+
+	window->createWindow();
+
+	// start GLEW extension handler
+	glewExperimental = GL_TRUE;
+	if (glewInit()) {
+		fprintf(stderr, "ERROR: could not start GLEW\n");
+		exit(EXIT_FAILURE);
+	}
 }
 
 void App::loop()
 {
 	// Main loop
+}
+
+App::~App() {
+	delete window;
 }

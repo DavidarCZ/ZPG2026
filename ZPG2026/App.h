@@ -16,21 +16,24 @@
 //Include the standard C++ headers  
 #include <stdlib.h>
 #include <stdio.h>
+#include <iostream>
 
 //Additional includes
 #include "Callbacks.h"
+#include "Window.h"
 
 class App
 {
 	public:
 		App();
-		~App() = default;
+		~App();
 		void run();
 	private:
-		void setCallbacks(GLFWwindow* window);
-		void forceVersion();
+		void forceVersion(int major, int minor, bool forwardCompatible, bool isCore);
 		void printVersionInfo();
 		void init();
 		void loop();
+
+		Window* window;
 };
 
