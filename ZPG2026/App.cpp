@@ -7,18 +7,6 @@ App::App()
 
 void App::run()
 {
-
-	// Rectangle as two triangles (6 vertices)
-	float points[] = {
-		-0.5f,  0.5f, 0.0f, // top-left
-		-0.5f, -0.5f, 0.0f, // bottom-left
-		 0.5f, -0.5f, 0.0f, // bottom-right
-
-		-0.5f,  0.5f, 0.0f, // top-left
-		 0.5f, -0.5f, 0.0f, // bottom-right
-		 0.5f,  0.5f, 0.0f  // top-right
-	};
-
 	const char* vertex_shader =
 		"#version 330\n"
 		"layout(location=0) in vec3 vp;"
@@ -61,8 +49,8 @@ void App::run()
 	GLuint VBO = 0;
 	glGenBuffers(1, &VBO); // generate the VBO
 	glBindBuffer(GL_ARRAY_BUFFER, VBO);
-	glBufferData(GL_ARRAY_BUFFER, sizeof(points),
-		points, GL_STATIC_DRAW);
+	glBufferData(GL_ARRAY_BUFFER, sizeof(triangle),
+		triangle, GL_STATIC_DRAW);
 	// Vertex Array Object ( VAO)
 	GLuint VAO = 0;
 	glGenVertexArrays(1, &VAO); // generate the VAO
@@ -137,7 +125,7 @@ void App::init()
 	//initialize concrete version
 	//this->forceVersion(3, 3, true, true);
 
-	window->createWindow();
+	this->window->createWindow();
 
 	// start GLEW extension handler
 	glewExperimental = GL_TRUE;
@@ -153,5 +141,5 @@ void App::loop()
 }
 
 App::~App() {
-	delete window;
+	delete this->window;
 }

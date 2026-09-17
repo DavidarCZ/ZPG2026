@@ -18,9 +18,16 @@
 #include <stdio.h>
 #include <iostream>
 
-//Additional includes
+//Utils
 #include "Callbacks.h"
+#include "Constants.h"
+
+//Additional classes
 #include "Window.h"
+
+//Models
+#include "rectangle.h"
+#include "triangle.h"
 
 class App
 {

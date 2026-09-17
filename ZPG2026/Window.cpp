@@ -2,6 +2,7 @@
 
 Window::Window()
 {
+	window = nullptr;
 }
 
 void Window::createWindow()

@@ -170,6 +170,9 @@
   <ItemGroup>
     <ClInclude Include="App.h" />
     <ClInclude Include="Callbacks.h" />
+    <ClInclude Include="Constants.h" />
+    <ClInclude Include="rectangle.h" />
+    <ClInclude Include="triangle.h" />
     <ClInclude Include="Window.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
