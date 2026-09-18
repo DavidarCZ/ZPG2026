@@ -165,15 +165,22 @@
   <ItemGroup>
     <ClCompile Include="App.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="Shader.cpp" />
+    <ClCompile Include="ShaderProgram.cpp" />
     <ClCompile Include="Window.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="App.h" />
+    <ClInclude Include="BaseModel.h" />
+    <ClInclude Include="basic_vertex.h" />
     <ClInclude Include="Callbacks.h" />
     <ClInclude Include="Constants.h" />
     <ClInclude Include="rectangle.h" />
+    <ClInclude Include="Shader.h" />
+    <ClInclude Include="ShaderProgram.h" />
     <ClInclude Include="triangle.h" />
     <ClInclude Include="Window.h" />
+    <ClInclude Include="yellow_fragment.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

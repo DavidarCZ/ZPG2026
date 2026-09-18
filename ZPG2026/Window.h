@@ -16,7 +16,7 @@ class Window
 {
 	public:
 		Window();
-		~Window() = default;
+		~Window();
 		void createWindow();
 		void setCallbacks();
 		bool shouldClose();

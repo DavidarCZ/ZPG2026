@@ -47,3 +47,10 @@ void Window::destroyWindow()
 {
 	glfwDestroyWindow(this->window);
 }
+
+Window::~Window()
+{
+	if (this->window != nullptr) {
+		glfwDestroyWindow(this->window);
+	}
+}

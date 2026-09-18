@@ -24,10 +24,15 @@
 
 //Additional classes
 #include "Window.h"
+#include "ShaderProgram.h"
 
 //Models
 #include "rectangle.h"
 #include "triangle.h"
+
+//Shaders
+#include "basic_vertex.h"
+#include "yellow_fragment.h"
 
 class App
 {
@@ -42,5 +47,6 @@ class App
 		void loop();
 
 		Window* window;
+		ShaderProgram* shaderProgram;
 };
 
