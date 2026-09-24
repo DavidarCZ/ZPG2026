@@ -1,7 +1,7 @@
 #pragma once
 
-//Include GLEW
-#include <GL/glew.h>
+//Include GLAD
+#include <glad/gl.h>
 
 //Include GLFW  
 #include <GLFW/glfw3.h>  
@@ -13,26 +13,39 @@
 #include <glm/gtc/matrix_transform.hpp> // glm::translate, glm::rotate, glm::scale, glm::perspective
 #include <glm/gtc/type_ptr.hpp> // glm::value_ptr
 
+//Include Assimp
+#include <assimp/Importer.hpp>
+
+//Include ImGui
+#include <imgui/imgui.h>
+#include <imgui/imgui_impl_glfw.h>
+#include <imgui/imgui_impl_opengl3.h>
+
 //Include the standard C++ headers  
 #include <stdlib.h>
 #include <stdio.h>
+#include <fstream>
+#include <string>
+#include <iterator>
 #include <iostream>
+#include <vector>
 
 //Utils
-#include "Callbacks.h"
-#include "Constants.h"
+#include "../Utils/Callbacks.h"
+#include "../Utils/Constants.h"
 
 //Additional classes
 #include "Window.h"
-#include "ShaderProgram.h"
+#include "../Shader/ShaderProgram.h"
 
 //Models
-#include "rectangle.h"
-#include "triangle.h"
+#include "../Model/RectangleModel.h"
+#include "../Model/TriangleModel.h"
 
 //Shaders
-#include "basic_vertex.h"
-#include "yellow_fragment.h"
+#include "../shaders/basic_vertex.h"
+#include "../shaders/yellow_fragment.h"
+#include "../shaders/red_fragment.h"
 
 class App
 {
@@ -48,5 +61,8 @@ class App
 
 		Window* window;
 		ShaderProgram* shaderProgram;
+		ShaderProgram* shaderProgram2;
+		BaseModel* rectangleModel;
+		BaseModel* triangleModel;
 };
 

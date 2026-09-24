@@ -3,11 +3,13 @@
 Window::Window()
 {
 	window = nullptr;
+	this->width = 0;
+	this->height = 0;
 }
 
 void Window::createWindow()
 {
-	this->window = glfwCreateWindow(800, 600, "ZPG", NULL, NULL);
+	this->window = glfwCreateWindow(Settings::Window::WIDTH, Settings::Window::HEIGHT, Settings::Window::TITLE, NULL, NULL);
 	if (!this->window) {
 		glfwTerminate();
 		exit(EXIT_FAILURE);
@@ -33,9 +35,9 @@ bool Window::shouldClose()
 
 void Window::setViewportFromFramebuffer()
 {
-	int width, height;
-	glfwGetFramebufferSize(this->window, &width, &height);
-	glViewport(0, 0, width, height);
+	glfwGetFramebufferSize(this->window, &this->width, &this->height);
+	glViewport(0, 0, this->width, this->height);
+	printf("Framebuffer size: %d x %d\n", this->width, this->height);
 }
 
 void Window::swapBuffers()

@@ -1,87 +1,144 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="Source Files">
-      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
-      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    <Filter Include="Dependencies">
+      <UniqueIdentifier>{144717fd-ca11-476a-b642-b369249478db}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Header Files">
-      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
-      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    <Filter Include="Core">
+      <UniqueIdentifier>{f35133bc-29f3-4191-9911-20de0a537b2b}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Resource Files">
-      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
-      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    <Filter Include="Model">
+      <UniqueIdentifier>{818e25ae-1317-427e-8b47-cd9ff02566d2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Shader">
+      <UniqueIdentifier>{289718b7-ecff-410c-9b1b-d0a637ed4c2f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Utils">
+      <UniqueIdentifier>{d07e20ec-ba77-42df-9894-5f9319d808b6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="models">
+      <UniqueIdentifier>{392fada2-81df-4879-90ee-cf0059bc12af}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="shaders">
+      <UniqueIdentifier>{f75dc4e2-d520-4706-b760-fac86ba80ebb}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="main.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="Core\App.cpp">
+      <Filter>Core</Filter>
     </ClCompile>
-    <ClCompile Include="App.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="Core\Window.cpp">
+      <Filter>Core</Filter>
     </ClCompile>
-    <ClCompile Include="Window.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="Shader\Shader.cpp">
+      <Filter>Shader</Filter>
     </ClCompile>
-    <ClCompile Include="Shader.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="Shader\ShaderProgram.cpp">
+      <Filter>Shader</Filter>
     </ClCompile>
-    <ClCompile Include="ShaderProgram.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="Model\RectangleModel.cpp">
+      <Filter>Model</Filter>
     </ClCompile>
-    <ClCompile Include="RectangleModel.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="Model\TriangleModel.cpp">
+      <Filter>Model</Filter>
     </ClCompile>
-    <ClCompile Include="TriangleModel.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="Dependencies Sources\gl.c">
+      <Filter>Dependencies</Filter>
     </ClCompile>
-    <ClCompile Include="gl.c">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="Dependencies Sources\imgui.cpp">
+      <Filter>Dependencies</Filter>
+    </ClCompile>
+    <ClCompile Include="Dependencies Sources\imgui_demo.cpp">
+      <Filter>Dependencies</Filter>
+    </ClCompile>
+    <ClCompile Include="Dependencies Sources\imgui_draw.cpp">
+      <Filter>Dependencies</Filter>
+    </ClCompile>
+    <ClCompile Include="Dependencies Sources\imgui_impl_glfw.cpp">
+      <Filter>Dependencies</Filter>
+    </ClCompile>
+    <ClCompile Include="Dependencies Sources\imgui_impl_opengl3.cpp">
+      <Filter>Dependencies</Filter>
+    </ClCompile>
+    <ClCompile Include="Dependencies Sources\imgui_tables.cpp">
+      <Filter>Dependencies</Filter>
+    </ClCompile>
+    <ClCompile Include="Dependencies Sources\imgui_widgets.cpp">
+      <Filter>Dependencies</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="App.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="Core\App.h">
+      <Filter>Core</Filter>
     </ClInclude>
-    <ClInclude Include="Callbacks.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="Core\Window.h">
+      <Filter>Core</Filter>
     </ClInclude>
-    <ClInclude Include="Window.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="Shader\Shader.h">
+      <Filter>Shader</Filter>
     </ClInclude>
-    <ClInclude Include="basic_vertex.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="Shader\ShaderProgram.h">
+      <Filter>Shader</Filter>
     </ClInclude>
-    <ClInclude Include="Constants.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="Model\BaseModel.h">
+      <Filter>Model</Filter>
     </ClInclude>
-    <ClInclude Include="rectangle.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="Model\RectangleModel.h">
+      <Filter>Model</Filter>
     </ClInclude>
-    <ClInclude Include="Shader.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="Model\TriangleModel.h">
+      <Filter>Model</Filter>
     </ClInclude>
-    <ClInclude Include="ShaderProgram.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="Utils\Callbacks.h">
+      <Filter>Utils</Filter>
     </ClInclude>
-    <ClInclude Include="triangle.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="Utils\Constants.h">
+      <Filter>Utils</Filter>
     </ClInclude>
-    <ClInclude Include="yellow_fragment.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="models\rectangle.h">
+      <Filter>models</Filter>
     </ClInclude>
-    <ClInclude Include="BaseModel.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="models\triangle.h">
+      <Filter>models</Filter>
     </ClInclude>
-    <ClInclude Include="RectangleModel.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="shaders\basic_vertex.h">
+      <Filter>shaders</Filter>
     </ClInclude>
-    <ClInclude Include="red_fragment.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="shaders\red_fragment.h">
+      <Filter>shaders</Filter>
     </ClInclude>
-    <ClInclude Include="TriangleModel.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="shaders\yellow_fragment.h">
+      <Filter>shaders</Filter>
     </ClInclude>
+    <ClInclude Include="models\bushes.h">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="models\gift.h">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="models\plain.h">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="models\sphere.h">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="models\suzi_flat.h">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="models\suzi_smooth.h">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="models\tree.h">
+      <Filter>models</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="shaders\basic.frag">
+      <Filter>shaders</Filter>
+    </None>
+    <None Include="shaders\basic.vert">
+      <Filter>shaders</Filter>
+    </None>
   </ItemGroup>
 </Project>

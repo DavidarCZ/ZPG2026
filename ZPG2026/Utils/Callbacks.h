@@ -1,6 +1,6 @@
 #pragma once
-//Include GLEW
-#include <GL/glew.h>
+//Include GLAD
+#include <glad/gl.h>
 
 //Include GLFW  
 #include <GLFW/glfw3.h>  
