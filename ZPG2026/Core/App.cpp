@@ -5,8 +5,12 @@ App::App()
 	this->window = nullptr;
 	this->shaderProgram = nullptr;
 	this->shaderProgram2 = nullptr;
-	this->rectangleModel = nullptr;
-	this->triangleModel = nullptr;
+	this->shaderProgram3 = nullptr;
+	this->shaderProgram4 = nullptr;
+	this->model = nullptr;
+	this->model2 = nullptr;
+	this->model3 = nullptr;
+	this->model4 = nullptr;
 }
 
 void App::run()
@@ -19,12 +23,9 @@ void App::run()
 
 	this->window->setViewportFromFramebuffer();
 
-	this->shaderProgram = new ShaderProgram("shaders/basic.vert", "shaders/basic.frag");
-
-	this->shaderProgram2 = new ShaderProgram("shaders/basic.vert", "shaders/basic.frag");
-
-	this->rectangleModel = new RectangleModel();
-	this->triangleModel = new TriangleModel();
+	this->prepareShaders();
+	
+	this->prepareModels();
 
 	glEnable(GL_DEPTH_TEST);
 	this->loop();
@@ -76,34 +77,74 @@ void App::init()
 		exit(EXIT_FAILURE);
 	}
 
-	// Sets the key callback
-	this->window->setCallbacks();
+	if (Settings::BindCallbacks)
+	{
+		this->window->setCallbacks();
+	}
+	
 }
 
 void App::loop()
 {
 	while (!this->window->shouldClose()) {
-		// clear color and depth buffer
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 		this->shaderProgram->use();
 
-		this->rectangleModel->draw();
+		this->drawAll();
 
-		this->shaderProgram2->use();
-
-		this->triangleModel->draw();
-		// update other events like input handling
 		glfwPollEvents();
-		// put the stuff we’ve been drawing onto the display
 
 		this->window->swapBuffers();
 	}
+}
+
+void App::prepareShaders()
+{
+	this->shaderProgram = new ShaderProgram("shaders/basic_corner1.vert", "shaders/basic.frag");
+
+	this->shaderProgram2 = new ShaderProgram("shaders/basic_corner2.vert", "shaders/basic_red.frag");
+
+	this->shaderProgram3 = new ShaderProgram("shaders/basic_corner3.vert", "shaders/basic_green.frag");
+
+	this->shaderProgram4 = new ShaderProgram("shaders/basic_corner4.vert", "shaders/basic_blue.frag");
+}
+
+void App::prepareModels()
+{
+	this->model = new Model6(suziSmooth, 2904);
+
+	this->model2 = new Model6(triangle, 3);
+
+	this->model3 = new Model6(tree, 92814);
+
+	this->model4 = new Model6(sphere, 2880);
+}
+
+void App::drawAll()
+{
+	this->model->draw();
+
+	this->shaderProgram2->use();
+
+	this->model2->draw();
+
+	this->shaderProgram3->use();
+
+	this->model3->draw();
+
+	this->shaderProgram4->use();
+
+	this->model4->draw();
 }
 
 App::~App() {
 	delete this->window;
 	delete this->shaderProgram;
 	delete this->shaderProgram2;
-	delete this->rectangleModel;
-	delete this->triangleModel;
+	delete this->shaderProgram3;
+	delete this->shaderProgram4;
+	delete this->model;
+	delete this->model2;
+	delete this->model3;
+	delete this->model4;
 }

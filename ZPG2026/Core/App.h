@@ -13,14 +13,6 @@
 #include <glm/gtc/matrix_transform.hpp> // glm::translate, glm::rotate, glm::scale, glm::perspective
 #include <glm/gtc/type_ptr.hpp> // glm::value_ptr
 
-//Include Assimp
-#include <assimp/Importer.hpp>
-
-//Include ImGui
-#include <imgui/imgui.h>
-#include <imgui/imgui_impl_glfw.h>
-#include <imgui/imgui_impl_opengl3.h>
-
 //Include the standard C++ headers  
 #include <stdlib.h>
 #include <stdio.h>
@@ -37,15 +29,14 @@
 //Additional classes
 #include "Window.h"
 #include "../Shader/ShaderProgram.h"
+#include "../Model/Model3.h"
+#include "../Model/Model6.h"
 
 //Models
-#include "../Model/RectangleModel.h"
-#include "../Model/TriangleModel.h"
-
-//Shaders
-#include "../shaders/basic_vertex.h"
-#include "../shaders/yellow_fragment.h"
-#include "../shaders/red_fragment.h"
+#include "../models/sphere.h"
+#include "../models/triangle.h"
+#include "../models/tree.h"
+#include "../models/suzi_smooth.h"
 
 class App
 {
@@ -58,11 +49,18 @@ class App
 		void printVersionInfo();
 		void init();
 		void loop();
+		void prepareShaders();
+		void prepareModels();
+		void drawAll();
 
 		Window* window;
 		ShaderProgram* shaderProgram;
 		ShaderProgram* shaderProgram2;
-		BaseModel* rectangleModel;
-		BaseModel* triangleModel;
+		ShaderProgram* shaderProgram3;
+		ShaderProgram* shaderProgram4;
+		BaseModel* model;
+		BaseModel* model2;
+		BaseModel* model3;
+		BaseModel* model4;
 };
 

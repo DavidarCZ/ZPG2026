@@ -22,6 +22,12 @@
     <Filter Include="shaders">
       <UniqueIdentifier>{f75dc4e2-d520-4706-b760-fac86ba80ebb}</UniqueIdentifier>
     </Filter>
+    <Filter Include="shaders\vertex">
+      <UniqueIdentifier>{8cbfeaf6-2c45-4289-9e11-ddbc3edfc295}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="shaders\fragment">
+      <UniqueIdentifier>{6475af31-3328-411c-b752-65fae8864970}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Core\App.cpp">
@@ -35,12 +41,6 @@
     </ClCompile>
     <ClCompile Include="Shader\ShaderProgram.cpp">
       <Filter>Shader</Filter>
-    </ClCompile>
-    <ClCompile Include="Model\RectangleModel.cpp">
-      <Filter>Model</Filter>
-    </ClCompile>
-    <ClCompile Include="Model\TriangleModel.cpp">
-      <Filter>Model</Filter>
     </ClCompile>
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Dependencies Sources\gl.c">
@@ -67,6 +67,12 @@
     <ClCompile Include="Dependencies Sources\imgui_widgets.cpp">
       <Filter>Dependencies</Filter>
     </ClCompile>
+    <ClCompile Include="Model\Model3.cpp">
+      <Filter>Model</Filter>
+    </ClCompile>
+    <ClCompile Include="Model\Model6.cpp">
+      <Filter>Model</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Core\App.h">
@@ -84,12 +90,6 @@
     <ClInclude Include="Model\BaseModel.h">
       <Filter>Model</Filter>
     </ClInclude>
-    <ClInclude Include="Model\RectangleModel.h">
-      <Filter>Model</Filter>
-    </ClInclude>
-    <ClInclude Include="Model\TriangleModel.h">
-      <Filter>Model</Filter>
-    </ClInclude>
     <ClInclude Include="Utils\Callbacks.h">
       <Filter>Utils</Filter>
     </ClInclude>
@@ -101,15 +101,6 @@
     </ClInclude>
     <ClInclude Include="models\triangle.h">
       <Filter>models</Filter>
-    </ClInclude>
-    <ClInclude Include="shaders\basic_vertex.h">
-      <Filter>shaders</Filter>
-    </ClInclude>
-    <ClInclude Include="shaders\red_fragment.h">
-      <Filter>shaders</Filter>
-    </ClInclude>
-    <ClInclude Include="shaders\yellow_fragment.h">
-      <Filter>shaders</Filter>
     </ClInclude>
     <ClInclude Include="models\bushes.h">
       <Filter>models</Filter>
@@ -132,13 +123,40 @@
     <ClInclude Include="models\tree.h">
       <Filter>models</Filter>
     </ClInclude>
+    <ClInclude Include="Model\Model3.h">
+      <Filter>Model</Filter>
+    </ClInclude>
+    <ClInclude Include="Model\Model6.h">
+      <Filter>Model</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="shaders\basic.frag">
-      <Filter>shaders</Filter>
+      <Filter>shaders\fragment</Filter>
+    </None>
+    <None Include="shaders\basic_blue.frag">
+      <Filter>shaders\fragment</Filter>
+    </None>
+    <None Include="shaders\basic_green.frag">
+      <Filter>shaders\fragment</Filter>
+    </None>
+    <None Include="shaders\basic_red.frag">
+      <Filter>shaders\fragment</Filter>
     </None>
     <None Include="shaders\basic.vert">
-      <Filter>shaders</Filter>
+      <Filter>shaders\vertex</Filter>
+    </None>
+    <None Include="shaders\basic_corner1.vert">
+      <Filter>shaders\vertex</Filter>
+    </None>
+    <None Include="shaders\basic_corner2.vert">
+      <Filter>shaders\vertex</Filter>
+    </None>
+    <None Include="shaders\basic_corner3.vert">
+      <Filter>shaders\vertex</Filter>
+    </None>
+    <None Include="shaders\basic_corner4.vert">
+      <Filter>shaders\vertex</Filter>
     </None>
   </ItemGroup>
 </Project>

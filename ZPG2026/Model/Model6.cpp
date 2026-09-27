@@ -1,11 +1,13 @@
-#include "RectangleModel.h"
-#include "../models/rectangle.h"
+#include "Model6.h"
 
-RectangleModel::RectangleModel()
+Model6::Model6(const float* vertexes, int points)
 {
+	this->vertexes = vertexes;
+	this->points = points;
+
 	glGenBuffers(1, &this->VBO);
 	glBindBuffer(GL_ARRAY_BUFFER, this->VBO);
-	glBufferData(GL_ARRAY_BUFFER, sizeof(rectangle), rectangle, GL_STATIC_DRAW);
+	glBufferData(GL_ARRAY_BUFFER, this->points * 6 * sizeof(float), this->vertexes, GL_STATIC_DRAW);
 
 	glGenVertexArrays(1, &this->VAO);
 	glBindVertexArray(this->VAO);
@@ -17,7 +19,7 @@ RectangleModel::RectangleModel()
 	glBindVertexArray(0);
 }
 
-RectangleModel::~RectangleModel()
+Model6::~Model6()
 {
 	if (this->VBO) {
 		glDeleteBuffers(1, &this->VBO);
@@ -29,9 +31,9 @@ RectangleModel::~RectangleModel()
 	}
 }
 
-void RectangleModel::draw()
+void Model6::draw()
 {
 	glBindVertexArray(this->VAO);
-	glDrawArrays(GL_TRIANGLES, 0, 6);
+	glDrawArrays(GL_TRIANGLES, 0, this->points);
 	glBindVertexArray(0);
 }

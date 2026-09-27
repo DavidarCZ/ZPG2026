@@ -16,6 +16,7 @@ namespace Settings {
 	}
 
 	constexpr bool PrintVersionInfo = true;
+	constexpr bool BindCallbacks = true;
 }
 
 enum class ShaderType {

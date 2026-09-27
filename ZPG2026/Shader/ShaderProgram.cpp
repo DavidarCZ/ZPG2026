@@ -22,7 +22,7 @@ ShaderProgram::ShaderProgram(Shader* vertexShader, Shader* fragmentShader) {
 	}
 	else
 	{
-		printf("Shader program linked successfully.\n");
+		printf("Shader program with id %u linked successfully.\n", this->shaderProgramID);
 	}
 }
 
@@ -39,10 +39,8 @@ void ShaderProgram::use() {
 }
 
 ShaderProgram::ShaderProgram(const char* vertexFile, const char* fragmentFile) {
-	this->vertexShader = new Shader();
-	this->vertexShader->createShaderFromFile(ShaderType::VERTEX, vertexFile);
-	this->fragmentShader = new Shader();
-	this->fragmentShader->createShaderFromFile(ShaderType::FRAGMENT, fragmentFile);
+	this->vertexShader = new Shader(ShaderType::VERTEX, vertexFile);
+	this->fragmentShader = new Shader(ShaderType::FRAGMENT, fragmentFile);
 	this->shaderProgramID = glCreateProgram();
 	glAttachShader(this->shaderProgramID, this->vertexShader->shaderID);
 	glAttachShader(this->shaderProgramID, this->fragmentShader->shaderID);
@@ -61,6 +59,6 @@ ShaderProgram::ShaderProgram(const char* vertexFile, const char* fragmentFile) {
 	}
 	else
 	{
-		printf("Shader program linked successfully.\n");
+		printf("Shader program with id %u linked successfully.\n", this->shaderProgramID);
 	}
 }

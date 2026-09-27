@@ -174,8 +174,8 @@
     <ClCompile Include="Dependencies Sources\imgui_tables.cpp" />
     <ClCompile Include="Dependencies Sources\imgui_widgets.cpp" />
     <ClCompile Include="main.cpp" />
-    <ClCompile Include="Model\RectangleModel.cpp" />
-    <ClCompile Include="Model\TriangleModel.cpp" />
+    <ClCompile Include="Model\Model3.cpp" />
+    <ClCompile Include="Model\Model6.cpp" />
     <ClCompile Include="Shader\Shader.cpp" />
     <ClCompile Include="Shader\ShaderProgram.cpp" />
   </ItemGroup>
@@ -192,11 +192,8 @@
     <ClInclude Include="models\tree.h" />
     <ClInclude Include="models\triangle.h" />
     <ClInclude Include="Model\BaseModel.h" />
-    <ClInclude Include="Model\RectangleModel.h" />
-    <ClInclude Include="Model\TriangleModel.h" />
-    <ClInclude Include="shaders\basic_vertex.h" />
-    <ClInclude Include="shaders\red_fragment.h" />
-    <ClInclude Include="shaders\yellow_fragment.h" />
+    <ClInclude Include="Model\Model3.h" />
+    <ClInclude Include="Model\Model6.h" />
     <ClInclude Include="Shader\Shader.h" />
     <ClInclude Include="Shader\ShaderProgram.h" />
     <ClInclude Include="Utils\Callbacks.h" />
@@ -205,6 +202,13 @@
   <ItemGroup>
     <None Include="shaders\basic.frag" />
     <None Include="shaders\basic.vert" />
+    <None Include="shaders\basic_blue.frag" />
+    <None Include="shaders\basic_corner1.vert" />
+    <None Include="shaders\basic_corner2.vert" />
+    <None Include="shaders\basic_corner3.vert" />
+    <None Include="shaders\basic_corner4.vert" />
+    <None Include="shaders\basic_green.frag" />
+    <None Include="shaders\basic_red.frag" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

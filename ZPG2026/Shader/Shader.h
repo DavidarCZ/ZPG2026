@@ -19,10 +19,8 @@
 class Shader
 {
 	public:
-		Shader();
 		~Shader();
-		GLuint createShaderFromString(ShaderType type, const char* shaderSource);
-		GLuint createShaderFromFile(ShaderType type, const char* shaderFile);
+		Shader(ShaderType type, const char* shaderFile);
 	private:
 		ShaderType type;
 		const char* shaderSource;
