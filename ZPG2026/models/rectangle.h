@@ -1,12 +1,22 @@
-#pragma once
+/**
+ * @file rectangle.h
+ *
+ * @brief Rectangle model
+ *
+ * @details  Command for rendering
+ *           glDrawArrays(GL_TRIANGLES, 0, 6);
+ *
+ * @author David Sklenář
+ *
+ * @year 2026
+ **/
 
-// Rectangle as two triangles (6 vertices)
 const float rectangle[] = {
-	-0.5f,  0.5f, 0.0f, 1.0f, 0.0f, 0.0f, // top-left
-	-0.5f, -0.5f, 0.0f, 0.0f, 1.0f, 0.0f, // bottom-left
-	 0.5f, -0.5f, 0.0f, 0.0f, 0.0f, 1.0f, // bottom-right
+	-0.5f,  0.5f, 0.0f, 1.0f, 0.0f, 0.0f,
+	-0.5f, -0.5f, 0.0f, 0.0f, 1.0f, 0.0f,
+	 0.5f, -0.5f, 0.0f, 0.0f, 0.0f, 1.0f,
 
-	-0.5f,  0.5f, 0.0f, 1.0f, 0.0f, 0.0f, // top-left
-	 0.5f, -0.5f, 0.0f, 0.0f, 0.0f, 1.0f, // bottom-right
-	 0.5f,  0.5f, 0.0f, 1.0f, 1.0f, 0.0f  // top-right
+	-0.5f,  0.5f, 0.0f, 1.0f, 0.0f, 0.0f,
+	 0.5f, -0.5f, 0.0f, 0.0f, 0.0f, 1.0f,
+	 0.5f,  0.5f, 0.0f, 1.0f, 1.0f, 0.0f
 };

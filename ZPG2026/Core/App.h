@@ -37,6 +37,7 @@
 #include "../models/triangle.h"
 #include "../models/tree.h"
 #include "../models/suzi_smooth.h"
+#include "../models/rectangle.h"
 
 class App
 {

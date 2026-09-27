@@ -88,8 +88,7 @@ void App::loop()
 {
 	while (!this->window->shouldClose()) {
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-		this->shaderProgram->use();
-
+		
 		this->drawAll();
 
 		glfwPollEvents();
@@ -122,6 +121,8 @@ void App::prepareModels()
 
 void App::drawAll()
 {
+	this->shaderProgram->use();
+	
 	this->model->draw();
 
 	this->shaderProgram2->use();

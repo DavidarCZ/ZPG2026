@@ -158,5 +158,8 @@
     <None Include="shaders\basic_corner4.vert">
       <Filter>shaders\vertex</Filter>
     </None>
+    <None Include="shaders\shrink.vert">
+      <Filter>shaders</Filter>
+    </None>
   </ItemGroup>
 </Project>
