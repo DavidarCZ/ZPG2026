@@ -10,7 +10,7 @@
  *
  * @year 2023
  **/
-
+#pragma once
 
 const float tree[] = {
    0.247f , 0.000f , -0.000f , 0.410f , 0.556f , -0.723f ,

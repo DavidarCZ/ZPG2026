@@ -1,9 +1,14 @@
+/**
+ * @file Constants.h
+ *
+ * @author SKL0067
+ **/
 #pragma once
 
 namespace Settings {
 	namespace Window {
 		constexpr int WIDTH = 800;
-		constexpr int HEIGHT = 600;
+		constexpr int HEIGHT = 800;
 		constexpr const char* TITLE = "ZPG";
 	}
 
@@ -15,12 +20,15 @@ namespace Settings {
 		constexpr bool CORE_PROFILE = true;
 	}
 
+	namespace Camera {
+		constexpr float YAW = -90.0f;
+		constexpr float PITCH = 0.0f;
+		constexpr float SPEED = 2.5f;
+		constexpr float SENSITIVITY = 0.1f;
+		constexpr float FOV = 45.0f;
+		constexpr float NEAR_PLANE = 0.1f;
+		constexpr float FAR_PLANE = 200.0f;
+	}
+
 	constexpr bool PrintVersionInfo = true;
-	constexpr bool BindCallbacks = true;
 }
-
-enum class ShaderType {
-	VERTEX,
-	FRAGMENT
-};
-

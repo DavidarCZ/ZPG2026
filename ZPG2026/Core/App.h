@@ -1,43 +1,26 @@
+/**
+ * @file App.h
+ *
+ * @author SKL0067
+ **/
 #pragma once
 
-//Include GLAD
 #include <glad/gl.h>
-
-//Include GLFW  
-#include <GLFW/glfw3.h>  
-
-//Include GLM  
-#include <glm/vec3.hpp> // glm::vec3
-#include <glm/vec4.hpp> // glm::vec4
-#include <glm/mat4x4.hpp> // glm::mat4
-#include <glm/gtc/matrix_transform.hpp> // glm::translate, glm::rotate, glm::scale, glm::perspective
-#include <glm/gtc/type_ptr.hpp> // glm::value_ptr
-
-//Include the standard C++ headers  
-#include <stdlib.h>
-#include <stdio.h>
-#include <fstream>
-#include <string>
-#include <iterator>
-#include <iostream>
+#include <GLFW/glfw3.h>
+#include <memory>
 #include <vector>
 
-//Utils
-#include "../Utils/Callbacks.h"
 #include "../Utils/Constants.h"
-
-//Additional classes
 #include "Window.h"
-#include "../Shader/ShaderProgram.h"
-#include "../Model/Model3.h"
-#include "../Model/Model6.h"
+#include "Controller.h"
+#include "Camera.h"
+#include "../Scene/Scene.h"
 
-//Models
-#include "../models/sphere.h"
-#include "../models/triangle.h"
-#include "../models/tree.h"
-#include "../models/suzi_smooth.h"
-#include "../models/rectangle.h"
+enum class ResizeMode {
+	CORRECT,
+	WRONG_PROJECTION,
+	WRONG_VIEWPORT
+};
 
 class App
 {
@@ -45,23 +28,24 @@ class App
 		App();
 		~App();
 		void run();
+
+		void setCurrentScene(int index);
+		void switchScene(int step);
+		void resize(int width, int height);
+		void cycleResizeMode();
+		Camera& getCamera();
 	private:
-		void forceVersion(int major, int minor, bool forwardCompatible, bool isCore);
-		void printVersionInfo();
-		void init();
-		void loop();
-		void prepareShaders();
-		void prepareModels();
-		void drawAll();
+		void printVersionInfo() const;
+		void buildScenes();
+		void applyFramebufferSize();
 
-		Window* window;
-		ShaderProgram* shaderProgram;
-		ShaderProgram* shaderProgram2;
-		ShaderProgram* shaderProgram3;
-		ShaderProgram* shaderProgram4;
-		BaseModel* model;
-		BaseModel* model2;
-		BaseModel* model3;
-		BaseModel* model4;
+		std::unique_ptr<Window> window;
+		Camera camera;
+		Controller controller;
+		std::vector<std::unique_ptr<Scene>> scenes;
+		Scene* currentScene = nullptr;
+		int currentSceneIndex = 0;
+		ResizeMode resizeMode = ResizeMode::CORRECT;
+		int framebufferWidth = 0;
+		int framebufferHeight = 0;
 };
-

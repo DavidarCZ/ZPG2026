@@ -1,12 +1,16 @@
 #version 330 core
 
-layout (location = 0) in vec3 position;
-layout (location = 1) in vec3 color;
+uniform mat4 modelMatrix = mat4(1.0);
+uniform mat4 viewMatrix = mat4(1.0);
+uniform mat4 projectionMatrix = mat4(1.0);
 
-out vec3 vertexColor;
+layout (location = 0) in vec3 vp;
+layout (location = 1) in vec3 norm;
+
+out vec3 vertexNormal;
 
 void main()
 {
-    vertexColor = color;
-    gl_Position = vec4(position, 1.0);
+	vertexNormal = norm;
+	gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(vp, 1.0);
 }

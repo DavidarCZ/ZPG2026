@@ -10,6 +10,7 @@
  *
  * @year 2026
  **/
+#pragma once
 
 const float rectangle[] = {
 	-0.5f,  0.5f, 0.0f, 1.0f, 0.0f, 0.0f,

@@ -1,50 +1,86 @@
+/**
+ * @file App.cpp
+ *
+ * @author SKL0067
+ **/
 #include "App.h"
 
-App::App()
-{
-	this->window = nullptr;
-	this->shaderProgram = nullptr;
-	this->shaderProgram2 = nullptr;
-	this->shaderProgram3 = nullptr;
-	this->shaderProgram4 = nullptr;
-	this->model = nullptr;
-	this->model2 = nullptr;
-	this->model3 = nullptr;
-	this->model4 = nullptr;
+#include <cstdio>
+#include <stdexcept>
+#include <string>
+
+namespace {
+	void errorCallback(int error, const char* description)
+	{
+		fprintf(stderr, "GLFW error %d: %s\n", error, description);
+	}
 }
 
-void App::run()
+App::App() : controller(this)
 {
-	this->init();
+	glfwSetErrorCallback(errorCallback);
+	if (!glfwInit()) {
+		throw std::runtime_error("Could not start GLFW.");
+	}
+
+	if (Settings::Version::FORCE_VERSION) {
+		glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, Settings::Version::MAJOR);
+		glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, Settings::Version::MINOR);
+		glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, Settings::Version::FORWARD_COMPAT ? GL_TRUE : GL_FALSE);
+		glfwWindowHint(GLFW_OPENGL_PROFILE, Settings::Version::CORE_PROFILE ? GLFW_OPENGL_CORE_PROFILE : GLFW_OPENGL_COMPAT_PROFILE);
+	}
+
+	this->window = std::make_unique<Window>(Settings::Window::WIDTH, Settings::Window::HEIGHT, Settings::Window::TITLE);
+
+	if (!gladLoadGL(reinterpret_cast<GLADloadfunc>(glfwGetProcAddress))) {
+		throw std::runtime_error("Failed to initialize GLAD.");
+	}
 
 	if (Settings::PrintVersionInfo) {
 		this->printVersionInfo();
 	}
 
-	this->window->setViewportFromFramebuffer();
-
-	this->prepareShaders();
-	
-	this->prepareModels();
-
+	this->controller.attach(this->window->getHandle());
 	glEnable(GL_DEPTH_TEST);
-	this->loop();
+	glEnable(GL_TEXTURE_CUBE_MAP_SEAMLESS);
 
-	this->window->destroyWindow();
+	this->window->getFramebufferSize(this->framebufferWidth, this->framebufferHeight);
+	this->applyFramebufferSize();
 
-	glfwTerminate();
-	exit(EXIT_SUCCESS);
+	this->buildScenes();
+	this->setCurrentScene(0);
 }
 
-void App::forceVersion(int major, int minor, bool forwardCompatible, bool isCore)
+App::~App()
 {
-	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, major);
-	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, minor);
-	glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, forwardCompatible ? GL_TRUE : GL_FALSE);
-	glfwWindowHint(GLFW_OPENGL_PROFILE, isCore ? GLFW_OPENGL_CORE_PROFILE : GLFW_OPENGL_COMPAT_PROFILE);
+	this->currentScene = nullptr;
+	this->scenes.clear();
+	this->window.reset();
+	glfwTerminate();
 }
 
-void App::printVersionInfo()
+void App::run()
+{
+	double lastFrameTime = glfwGetTime();
+	while (!this->window->shouldClose()) {
+		const double currentFrameTime = glfwGetTime();
+		const float deltaTime = static_cast<float>(currentFrameTime - lastFrameTime);
+		lastFrameTime = currentFrameTime;
+
+		glfwPollEvents();
+		this->controller.update(deltaTime);
+
+		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+		if (this->currentScene) {
+			this->currentScene->animate(static_cast<float>(currentFrameTime), deltaTime);
+			this->currentScene->draw();
+		}
+
+		this->window->swapBuffers();
+	}
+}
+
+void App::printVersionInfo() const
 {
 	printf("OpenGL Version: %s\n", glGetString(GL_VERSION));
 	printf("Vendor %s\n", glGetString(GL_VENDOR));
@@ -53,99 +89,89 @@ void App::printVersionInfo()
 	int major, minor, revision;
 	glfwGetVersion(&major, &minor, &revision);
 	printf("Using GLFW %i.%i.%i\n", major, minor, revision);
-	printf("Generated using GLAD version %s\n","2.0.8");
+	printf("Texture units: %d\n", Texture::getMaxUnits());
 }
 
-void App::init()
+void App::buildScenes()
 {
-	this->window = new Window();
+	this->scenes = SceneRegistry::createAll();
 
-	glfwSetErrorCallback(error_callback);
-	if (!glfwInit()) {
-		fprintf(stderr, "ERROR: could not start GLFW3\n");
-		exit(EXIT_FAILURE);
+	printf("\nScenes:\n");
+	for (size_t i = 0; i < this->scenes.size(); i++) {
+		this->scenes[i]->setCamera(&this->camera);
+		this->scenes[i]->build();
+		const std::string key = i < 10 ? std::to_string((i + 1) % 10) : "->";
+		printf("  [%s] %s\n", key.c_str(), this->scenes[i]->getName().c_str());
 	}
-
-	if (Settings::Version::FORCE_VERSION) {
-		this->forceVersion(Settings::Version::MAJOR, Settings::Version::MINOR, Settings::Version::FORWARD_COMPAT, Settings::Version::CORE_PROFILE);
-	}
-
-	this->window->createWindow();
-
-	if (!gladLoadGL((GLADloadfunc)glfwGetProcAddress)) {
-		fprintf(stderr, "Failed to initialize GLAD\n");
-		exit(EXIT_FAILURE);
-	}
-
-	if (Settings::BindCallbacks)
-	{
-		this->window->setCallbacks();
-	}
-	
+	printf("Keys: 1-9, 0 or Left/Right arrows switch scenes | WASD + Space/Shift move | RMB look around | wheel zoom | R resize mode | Esc quit\n\n");
 }
 
-void App::loop()
+void App::setCurrentScene(int index)
 {
-	while (!this->window->shouldClose()) {
-		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-		
-		this->drawAll();
+	if (index < 0 || index >= static_cast<int>(this->scenes.size())) {
+		return;
+	}
 
-		glfwPollEvents();
+	this->currentSceneIndex = index;
+	this->currentScene = this->scenes[index].get();
 
-		this->window->swapBuffers();
+	const CameraStart& start = this->currentScene->getCameraStart();
+	this->camera.reset(start.position, start.yaw, start.pitch);
+
+	const std::string title = std::string(Settings::Window::TITLE) + " - " + std::to_string(index + 1) + ": " + this->currentScene->getName();
+	this->window->setTitle(title.c_str());
+	printf("Scene %d: %s\n", index + 1, this->currentScene->getName().c_str());
+}
+
+void App::switchScene(int step)
+{
+	const int count = static_cast<int>(this->scenes.size());
+	if (count > 0) {
+		this->setCurrentScene(((this->currentSceneIndex + step) % count + count) % count);
 	}
 }
 
-void App::prepareShaders()
+void App::resize(int width, int height)
 {
-	this->shaderProgram = new ShaderProgram("shaders/basic_corner1.vert", "shaders/basic.frag");
+	if (width <= 0 || height <= 0) {
+		return;
+	}
 
-	this->shaderProgram2 = new ShaderProgram("shaders/basic_corner2.vert", "shaders/basic_red.frag");
-
-	this->shaderProgram3 = new ShaderProgram("shaders/basic_corner3.vert", "shaders/basic_green.frag");
-
-	this->shaderProgram4 = new ShaderProgram("shaders/basic_corner4.vert", "shaders/basic_blue.frag");
+	this->framebufferWidth = width;
+	this->framebufferHeight = height;
+	this->applyFramebufferSize();
 }
 
-void App::prepareModels()
+void App::applyFramebufferSize()
 {
-	this->model = new Model6(suziSmooth, 2904);
-
-	this->model2 = new Model6(triangle, 3);
-
-	this->model3 = new Model6(tree, 92814);
-
-	this->model4 = new Model6(sphere, 2880);
+	if (this->resizeMode != ResizeMode::WRONG_VIEWPORT) {
+		glViewport(0, 0, this->framebufferWidth, this->framebufferHeight);
+	}
+	if (this->resizeMode != ResizeMode::WRONG_PROJECTION) {
+		this->camera.updateAspectRatio(static_cast<float>(this->framebufferWidth), static_cast<float>(this->framebufferHeight));
+	}
 }
 
-void App::drawAll()
+void App::cycleResizeMode()
 {
-	this->shaderProgram->use();
-	
-	this->model->draw();
-
-	this->shaderProgram2->use();
-
-	this->model2->draw();
-
-	this->shaderProgram3->use();
-
-	this->model3->draw();
-
-	this->shaderProgram4->use();
-
-	this->model4->draw();
+	switch (this->resizeMode) {
+	case ResizeMode::CORRECT:
+		this->resizeMode = ResizeMode::WRONG_PROJECTION;
+		printf("Resize mode: WRONG projection (viewport updated, aspect ratio not)\n");
+		break;
+	case ResizeMode::WRONG_PROJECTION:
+		this->resizeMode = ResizeMode::WRONG_VIEWPORT;
+		printf("Resize mode: WRONG viewport (aspect ratio updated, viewport not)\n");
+		break;
+	case ResizeMode::WRONG_VIEWPORT:
+		this->resizeMode = ResizeMode::CORRECT;
+		printf("Resize mode: CORRECT (viewport and aspect ratio updated)\n");
+		this->applyFramebufferSize();
+		break;
+	}
 }
 
-App::~App() {
-	delete this->window;
-	delete this->shaderProgram;
-	delete this->shaderProgram2;
-	delete this->shaderProgram3;
-	delete this->shaderProgram4;
-	delete this->model;
-	delete this->model2;
-	delete this->model3;
-	delete this->model4;
+Camera& App::getCamera()
+{
+	return this->camera;
 }

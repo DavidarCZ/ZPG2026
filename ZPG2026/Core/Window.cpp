@@ -1,58 +1,48 @@
+/**
+ * @file Window.cpp
+ *
+ * @author SKL0067
+ **/
 #include "Window.h"
 
-Window::Window()
-{
-	window = nullptr;
-	this->width = 0;
-	this->height = 0;
-}
+#include <stdexcept>
 
-void Window::createWindow()
+Window::Window(int width, int height, const char* title)
 {
-	this->window = glfwCreateWindow(Settings::Window::WIDTH, Settings::Window::HEIGHT, Settings::Window::TITLE, NULL, NULL);
+	this->window = glfwCreateWindow(width, height, title, nullptr, nullptr);
 	if (!this->window) {
-		glfwTerminate();
-		exit(EXIT_FAILURE);
+		throw std::runtime_error("Unable to create the GLFW window.");
 	}
 	glfwMakeContextCurrent(this->window);
 	glfwSwapInterval(1);
 }
 
-void Window::setCallbacks()
+Window::~Window()
 {
-	glfwSetKeyCallback(this->window, key_callback);
-	glfwSetCursorPosCallback(this->window, cursor_callback);
-	glfwSetMouseButtonCallback(this->window, button_callback);
-	glfwSetWindowFocusCallback(this->window, window_focus_callback);
-	glfwSetWindowIconifyCallback(this->window, window_iconify_callback);
-	glfwSetWindowSizeCallback(this->window, window_size_callback);
+	glfwDestroyWindow(this->window);
 }
 
-bool Window::shouldClose()
+GLFWwindow* Window::getHandle() const
+{
+	return this->window;
+}
+
+bool Window::shouldClose() const
 {
 	return glfwWindowShouldClose(this->window);
 }
 
-void Window::setViewportFromFramebuffer()
+void Window::getFramebufferSize(int& outWidth, int& outHeight) const
 {
-	glfwGetFramebufferSize(this->window, &this->width, &this->height);
-	glViewport(0, 0, this->width, this->height);
-	printf("Framebuffer size: %d x %d\n", this->width, this->height);
+	glfwGetFramebufferSize(this->window, &outWidth, &outHeight);
+}
+
+void Window::setTitle(const char* title)
+{
+	glfwSetWindowTitle(this->window, title);
 }
 
 void Window::swapBuffers()
 {
 	glfwSwapBuffers(this->window);
-}
-
-void Window::destroyWindow()
-{
-	glfwDestroyWindow(this->window);
-}
-
-Window::~Window()
-{
-	if (this->window != nullptr) {
-		glfwDestroyWindow(this->window);
-	}
 }

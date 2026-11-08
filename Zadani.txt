@@ -1,0 +1,197 @@
+Zadání 2
+
+Upravte náš projekt na programovatelnou pipelinu (bude obsahovat vertex a fragment shader). Použijeme knihovnu GLAD a přidáme několik modelů pomocí VBO+VAO. Vykreslete výsledný trojůhelník.
+Udělejte v některém shaderu schválně chybu a ověřte, že se aplikace nepustí a že vypíše chybu.
+Upravte trojúhelník na čtverec, čtvrtý vrchol bude žlutý.
+Vykreslete si přiložené modely (např. kuličku).
+Vyzkoušejte si vykreslit více modelů pomocí více shader programu najednou (shader programy se můžou lišit třeba výslednou barvou ve fragment shaderu).
+Používejte relativní cesty.
+Odevzdání úkolu
+
+Odešlete výsledné zdrojové soubory *.CPP a *.H, přidejte také své shadery *.vert a *.frag (neposílejte knihovny, projekt, kompilační soubory ani nic jiného).
+
+Přiložte screeny obrazovky s jednotlivými úkoly a pojmenujte je login_1.png ... až login_6.png (každý k jednomu bodu zadání).
+
+Přiložte text s vlastním souhrnem, kde uvedete co jste splnili a jak, případně nesplnili a doplníte krátký popis (např. jednou větou) o co se jednalo a jak je to na přiloženém obrázku vidět.
+
+Souhrn
+
+Splněno - použita knihovna GLAD, vytvořen vertex a fragment shader a pomocí VBO+VAO vykreslený trojúhelník
+Nesplněno
+Splněno - žlutá barva, která je v RGB definována jako (1,1,0)
+Splněno/Nesplněno - popis
+Splněno/Nesplněno - popis
+Splněno/Nesplněno - popis
+
+Zadání 3
+
+Rozšiřte naši aplikaci o možnost používání základních transformací (posun, změna měřítka a rotace). Použijte rovnice z tohoto cvičení (příště budeme používat matice).
+Vytvořte přetížené metody ve třídě ShaderProgram pro posílání hodnot do shader programu (nastavení uniformních proměnných), kontrolujte existenci proměnné v shader programu.
+Rozšiřte aplikaci o možnost používání různých scén (vytvořte např. třídu Scene, která bude zodpovědná za uložení objektů ve scéně). Mezi scénami by mělo být možné přepínat například pomocí numerických kláves 1, 2, 3 atd.
+Vytvořte testovací scény 1) trojúhelník, 2) kulička, 3) les, 4) login atd.
+Vytvořte scénu s lesem, kde bude více stromů >10, keřů >10, slunce a případně další modely.
+Upravte funkci main, aby splňovala požadavky (viz cvičení a přednáška).
+Vytvořte si 3D model s vlastním loginem (můžete pro vygenerování použít AI), ten přidávejte do ostatních scén jako podpis.
+Upravte objektový kód výsledné aplikace podle informací ze cvičení a přednášek. Načrtněte třídní diagram (stačí ručně jen s názvy tříd, hlavními proměnnými a vazbami) vaší aplikace a přiložte jej.
+Odevzdání úkolu
+
+Odešlete zdrojové soubory, shadery a modely (neposílejte knihovny).
+
+Přiložte prosím screeny obrazovky s jednotlivými úkoly a pojmenujte je login_1.png ... až login_8.png (pokud má bod více části přidejte písmena a,b,c atd.).
+
+Souhrn
+
+Splněno/Nesplněno - popis
+Splněno/Nesplněno - popis
+Splněno/Nesplněno - popis
+...
+
+Zadání 4
+
+Rozšiřte naši aplikaci o transformace s využitím projektivního prostoru. Použijte v shaderu modelovou matici, která bude umožňovat nastavit transformaci.
+U třídy DrawableObject bude možné přiřadit transformaci nebo jejich kombinace.
+Transformace mohou být statické nebo dynamické (ty se mohou měnit např. v čase).
+Vytvořte v základní scéně s trojúhelníkem dvě transformace (posun a rotaci) a vyzkoušejte vyměnit jejich pořadí. Popište a zdůvodněte výsledek testu v souhrnu.
+Pro transformace a jejich skládání použijte návrhový vzor Kompozit, který doporučuji nejprve otestovat mimo projekt.
+Upravte scénu s lesem, kde náhodně vygenerujete modely stromů a keřů (pomocí třídy transformace, případně jejich skládáním).
+Vytvořte scénu se sluneční soustavou (minimálně Slunce, Země a Měsíc), kde demonstrujte použití transformací a jejich skládání. V souhrnu prosím popište princip.
+Poznámka
+
+Aby se nejednalo o jednobarevné kuličky a byla vidět jejich vlastní rotace můžete použít modely s barvou u jednotlivých vrcholů (vygenerováno pomocí AI a Blenderu).
+
+Odevzdání úkolu
+
+Odešlete zdrojové soubory, shadery a modely (neposílejte knihovny).
+
+Přiložte prosím screeny obrazovky s jednotlivými úkoly a pojmenujte je login_1.png ... až login_X.png (pokud má bod více části přidejte písmena a,b,c atd.).
+
+Souhrn
+
+Splněno/Nesplněno - popis
+Splněno/Nesplněno - popis
+Splněno/Nesplněno - popis
+...
+
+Zadání 5
+
+Přidejte možnost použití kamery, která bude zahrnovat pohledovou a projekční transformaci.
+Upravte naši scénu s lesem a přidejte možnost procházení (klávesy W, S, A, D pro pohyb; při stisknutí pravého tlačítka myši se budeme moci rozhlížet). Nezamykávejte kurzor myši do středu obrazovky.
+Použijte přiložený model hodin a vykreslete jej pomocí jediného draw callu. Pro správné nastavení ručiček využijte rozlišení jednotlivých částí hodin pomocí barev vrcholů (vertex colors).
+Přidejte hodiny do lesa a zkontrolujte, že modelová matice nedeformuje jejich model.
+Mezi kamerou a shaderovým programem můžete použít návrhový vzor Observer.
+Poznámka
+
+V lese vytvořte zem (plane) a rozmístěte keře a stromy. Les musí obsahovat alespoň 74 stromů, u kterých upravte pozici, rotaci i měřítko. Hodiny umístěte alespoň na dvě různá místa v lese. Listy stromů mohou mít různé odstíny zelené a kmeny hnědou barvu.
+Do lms.vsb.cz jsem přidal pracovní verzi příští přednášky (pro pondělní cvičení).
+Odevzdání úkolu
+
+Odešlete zdrojové soubory, shadery a modely (neposílejte knihovny).
+
+Přiložte prosím screeny obrazovky s jednotlivými úkoly a pojmenujte je login_1.png ... až login_X.png (pokud má bod více části přidejte písmena a,b,c atd.).
+
+Na společný Discord server (https://discord.gg/NMvNZaRmgN) nahrajte ukázku procházení lesa.
+
+Souhrn
+
+Splněno/Nesplněno - popis
+Splněno/Nesplněno - popis
+Splněno/Nesplněno - popis
+...
+
+Zadání 6
+
+Vytvořte čtyři různé shaderProgramy, které budou implementovat následující osvětlovací modely:
+a) Konstantní (Ambient) – implementujte pouze ambientní složku osvětlení.
+b) Lambert (Diffuse) – implementujte difúzní složku osvětlení podle Lambertova zákona.
+c) Phong – implementujte ambientní, difúzní a zrcadlovou složku osvětlení.
+d) Blinn-Phong (Blinn) – implementujte ambientní a difúzní složku osvětlení a zrcadlovou složku vypočítejte pomocí half-vektoru (half-vector).
+
+Upravte stávající scénu se sluneční soustavou:
+a) Na Slunce aplikujte konstantní shader, aby bylo rovnoměrně viditelné a nezávislé na směru osvětlení.
+b) Na ostatní planety aplikujte Phongův nebo Blinn-Phongův osvětlovací model, aby byly správně osvětlené a měly viditelné prostorové stínování.
+c) Přidejte k planetám další model (najděte si nějaký zdarma dostupný model), třeba kosmické rakety, který do scény přidejte.
+
+Přidejte si scénu se čtyřmi kulovými plochami a bodovým světlem uprostřed. Zkontrolujte všechny typy osvětlení a jejich funkcionalitu.
+a) U scény se čtyřmi kulovými plochami ověřte správnou reakci na změnu velikosti okna, zejména správné nastavení projekční matice a viewportu. Změňte poměr stran okna tak, aby vzniklo úzké a vysoké okno, a ověřte, že si kulové plochy zachovávají svůj kulový tvar a nezobrazují se jako elipsoidy.
+
+Poznámka Udělejte si vhodný refaktoring zdrojového kódu.
+
+Odevzdání úkolu
+
+Odešlete zdrojové soubory, shadery a modely (neposílejte knihovny).
+
+Přiložte prosím screeny obrazovky s jednotlivými úkoly a pojmenujte je login_1.png ... až login_X.png (pokud má bod více části přidejte písmena a,b,c atd.).
+
+Na společný Discord server (https://discord.gg/NMvNZaRmgN) nahrajte ukázku planet a jejich správné nasvícení.
+
+Souhrn
+
+Splněno/Nesplněno - popis
+Splněno/Nesplněno - popis
+Splněno/Nesplněno - popis
+...
+
+Zadání 7
+
+Rozšiřte naší aplikaci o probrané části na přednášce
+
+Korektní převod normál z lokálního do světového souřadného systému:
+a) Demonstujte ve své aplikaci chybný převod normál z lokálního do světového souřadného systému.
+b) Opravte chybně převedené normály a zobrazte je správně.
+
+Ověřte a demonstrujte správnou funkcionalitu vlastní aplikace:
+a) Odvrácená strana kuličky s nastravenou mocninou na 1 a zobrayením zrcadlové složky na odvrácené straně.
+b) Ořezání přesvitu na odvrácené straně.
+c) Špatně použité nastavení pro viewport a perspektivu u změny velikosti okna.
+d) Správná aktualizace viewportu a perspektivy u změny velikosti okna.
+
+Vytvoření scény s nočním lesem.
+a) Přidejte do apliakce scénu s nočním nastavením lesa a jedním point lightem (světluška). Vhodně nastavte materiály, světlo a útlum, aby světluška osvětlovala pouze omezenou vzdálenost a světlo s rostoucí vzdálenosti klesalo.
+
+Poznámka Udělejte si vhodný refaktoring zdrojového kódu (Hodily by se nám základní třídy, jako je Light nebo Material).
+
+Odevzdání úkolu
+
+Odešlete zdrojové soubory, shadery a modely (neposílejte knihovny).
+
+Přiložte prosím screeny obrazovky s jednotlivými úkoly a pojmenujte je login_1.png ... až login_X.png (pokud má bod více části přidejte písmena a,b,c atd.).
+
+Na společný Discord server (https://discord.gg/NMvNZaRmgN) nahrajte ukázku planet a jejich správné nasvícení.
+
+Souhrn
+
+Splněno/Nesplněno - krátký popis vysvětlující řešení ve vašem zdrojovém kódu a teorii.
+Splněno/Nesplněno - krátký popis vysvětlující řešení ve vašem zdrojovém kódu a teorii.
+Splněno/Nesplněno - krátký popis vysvětlující řešení ve vašem zdrojovém kódu a teorii.
+...
+
+Zadání 8
+
+Rozšiřte naši aplikaci o části, které jsme probírali na přednášce.
+
+Zaměřte se na rozšíření aplikace o práci s texturami:
+a) Přidejte knihovnu stb_image a ověřte funkčnost textur na vhodném modelu (např. Shrek, Fiona apod.).
+b) Rozšiřte aplikaci tak, aby umožňovala použití více modelů s různými texturami.
+c) Přidejte skybox (cubemapu s texturami představujícími oblohu).
+
+Vytvořte scénu s přiloženým modelem učebny EB408:
+a) Načtěte model učebny a doplňte jej o zbývající modely (dveře, tabule apod.). Tyto modely jsou připraveny ve formátu pro Blender a jsou dostupné na LMS.
+b) Přidejte do scény další vhodné modely.
+c) Upravte obsah tabule tak, aby zobrazovala téma z předmětu ZPG (např. násobení matic, Phongův osvětlovací model apod.).
+d) Vytvořte video zachycující model učebny EB408 a nahrajte ho do skupiny na Discordu. Pokud se video zalíbí našemu PR oddělení a rozhodne se ho využít k prezentaci naší katedry, získáte body navíc.
+
+Poznámka Na přednášce si napíšeme krátký test, kterým ověříme znalosti z dosud probraných témat.
+
+Odevzdání úkolu
+
+Odešlete zdrojové soubory, shadery a modely (neposílejte knihovny).
+
+Přiložte prosím screeny obrazovky s jednotlivými úkoly a pojmenujte je login_1.png ... až login_X.png (pokud má bod více části přidejte písmena a,b,c atd.).
+
+Na společný Discord server (https://discord.gg/NMvNZaRmgN) nahrajte ukázku.
+
+Souhrn
+
+Splněno/Nesplněno - krátký popis vysvětlující řešení ve vašem zdrojovém kódu a teorii.
+Splněno/Nesplněno - krátký popis vysvětlující řešení ve vašem zdrojovém kódu a teorii.
+Splněno/Nesplněno - krátký popis vysvětlující řešení ve vašem zdrojovém kódu a teorii.

@@ -1,31 +1,23 @@
+/**
+ * @file Shader.h
+ *
+ * @author SKL0067
+ **/
 #pragma once
 
-
-//Include GLAD
 #include <glad/gl.h>
 
-//Include GLFW
-#include <GLFW/glfw3.h>
-
-//Include the standard C++ headers  
-#include <stdlib.h>
-#include <stdio.h>
-#include <iostream>
-#include <fstream>
-
-//Utils
-#include "../Utils/Constants.h"
+enum class ShaderType {
+	VERTEX,
+	FRAGMENT
+};
 
 class Shader
 {
 	public:
-		~Shader();
 		Shader(ShaderType type, const char* shaderFile);
+		~Shader();
+		void attachItself(GLuint programID) const;
 	private:
-		ShaderType type;
-		const char* shaderSource;
-		GLuint shaderID;
-		friend class ShaderProgram;
-		
+		GLuint shaderID = 0;
 };
-

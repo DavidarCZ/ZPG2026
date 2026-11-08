@@ -1,35 +1,23 @@
+/**
+ * @file Window.h
+ *
+ * @author SKL0067
+ **/
 #pragma once
 
-
-//Include GLAD
 #include <glad/gl.h>
-
-//Include GLFW  
 #include <GLFW/glfw3.h>
-
-//Include the standard C++ headers
-#include <stdlib.h>
-#include <stdio.h>
-#include <iostream>
-
-//Additional includes
-#include "../Utils/Callbacks.h"
-#include "../Utils/Constants.h"
 
 class Window
 {
 	public:
-		Window();
+		Window(int width, int height, const char* title);
 		~Window();
-		void createWindow();
-		void setCallbacks();
-		bool shouldClose();
-		void setViewportFromFramebuffer();
+		GLFWwindow* getHandle() const;
+		bool shouldClose() const;
+		void getFramebufferSize(int& outWidth, int& outHeight) const;
+		void setTitle(const char* title);
 		void swapBuffers();
-		void destroyWindow();
 	private:
-		GLFWwindow* window;
-		int width;
-		int height;
+		GLFWwindow* window = nullptr;
 };
-

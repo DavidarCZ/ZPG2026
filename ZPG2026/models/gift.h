@@ -10,7 +10,7 @@
  *
  * @year 2023
  **/
-
+#pragma once
 
 const float gift[] = {
    0.135f , 0.336f , -0.050f , 0.659f , 0.738f , 0.147f ,
