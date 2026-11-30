@@ -19,7 +19,7 @@ struct RenderContext
 	glm::mat4 viewMatrix = glm::mat4(1.0f);
 	glm::mat4 projectionMatrix = glm::mat4(1.0f);
 	glm::vec3 cameraPosition = glm::vec3(0.0f);
-	const std::vector<PointLight*>* lights = nullptr;
+	const std::vector<Light*>* lights = nullptr;
 };
 
 class DrawableObject
@@ -46,18 +46,18 @@ public:
 
 	DrawableObject& texture(const std::string& file, float repeat = 1.0f);
 
-	template <typename T>
-	DrawableObject& uniform(const char* name, const T& value) {
-		if (this->shaderProgram) {
-			this->shaderProgram->setUniform(name, value);
-		}
-		return *this;
-	}
+	DrawableObject& uniform(const char* name, int value);
 
 	Material& getMaterial() { return materialValue; }
 	const Transform* getTransform() const { return transforms; }
 
+	int getId() const { return id; }
+	void setId(int newId) { id = newId; }
+
 protected:
+	virtual void drawModel();
+
+	int id = 0;
 	ShaderProgram* shaderProgram;
 	Model* model;
 	TransformComposite* transforms;

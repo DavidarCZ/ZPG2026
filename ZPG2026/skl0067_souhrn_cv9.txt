@@ -1,0 +1,5 @@
+1) Splněno - picking, každý objekt má ID 1-255 zapsané do stencil bufferu, po kliknutí se přečte glReadPixels (sebrání dárku v lese)
+
+2) Splněno - unProject, pixel + hloubka z depth bufferu -> světové souřadnice, na místo kliknutí vyroste strom
+
+3) Splněno - dva body kliknutím, model jezdí po přímce p(t) = A + t(B - A), t v <0,1>, kliknutím se smaže, režim přepíná klávesa M, vše v lese

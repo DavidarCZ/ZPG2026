@@ -7,14 +7,13 @@
 
 #include <glad/gl.h>
 #include <GLFW/glfw3.h>
-#include <array>
 
 class App;
 
 class Controller
 {
 public:
-	explicit Controller(App* app);
+	Controller(App* app);
 
 	void attach(GLFWwindow* window);
 	void update(float deltaTime);
@@ -29,10 +28,15 @@ private:
 
 	void handleKey(GLFWwindow* window, int key, int action);
 	void handleCursorPosition(double x, double y);
-	void handleMouseButton(int button, int action);
+	void handleMouseButton(GLFWwindow* window, int button, int action);
 
 	App* app;
-	std::array<bool, 6> movementHeld{};
+	bool forwardHeld = false;
+	bool backwardHeld = false;
+	bool leftHeld = false;
+	bool rightHeld = false;
+	bool upHeld = false;
+	bool downHeld = false;
 	bool lookingAround = false;
 	bool firstMousePosition = true;
 	double lastMouseX = 0.0;

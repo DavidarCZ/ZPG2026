@@ -23,7 +23,7 @@ void main(void)
 	vec4 worldPosition4 = modelMatrix * vec4(position, 1.0);
 	worldPosition = worldPosition4.xyz / worldPosition4.w;
 
-	worldNormal = mat3(modelMatrix) * normal; // wrong on purpose (exercise 7)
+	worldNormal = mat3(modelMatrix) * normal;
 
 	surfaceColor = colorMode == 1 ? color : objectColor;
 	textureCoord = uv * textureScale;

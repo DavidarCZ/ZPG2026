@@ -9,7 +9,7 @@
 
 class TransformFollowLight : public Transform {
 public:
-	explicit TransformFollowLight(const PointLight* light) : light(light) {}
+	TransformFollowLight(const PointLight* light) : light(light) {}
 	glm::mat4 getMatrix() const override {
 		return glm::translate(glm::mat4(1.0f), light->getPosition());
 	}

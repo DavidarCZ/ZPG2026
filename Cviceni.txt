@@ -670,7 +670,7 @@ Nastavte FOV na vhodnou hodnotu a vyzkoušejte různé úhly, například 30°, 
  
 
 Cvičení 7
-Zvýrazněno
+
 1. Přidání normálové matice
 
 Normálová matice (převádí normály z lokálníhou souřadného systému do globálního), více na přednášce. 
@@ -851,4 +851,155 @@ Na cvičení jsme testovali Shreka a proto přikládám upravené modely (model 
 
 Další modely k testování (*.blend)
 
+Cvičení 9
 
+1. Rozšíření naší aplikaci o možnost identifikace objektů ve scéně. Použijte tuto možnost například pro sbírání určitých objektů ve scéně.
+2. Využijte možnost určení pozice v globálním souřadném systému (klikneme na obrazovku a pomocí funkce unProject() vypočteme souřadnice v globálním světovém systému). Opět tuto možnost vhodně otestujte tak, že klikneme do scény na určitou pozici a tam se vloží určitý model (kupříkladu tam naroste strom).
+
+
+
+3. Nejprve si musíme při vykreslování přidat jednoznačný identifikátor každého vykreslovaného modelu do stencil bufferu (číslo 0-255).
+
+//přidání ID do stencil bufferu
+glEnable(GL_STENCIL_TEST);
+glStencilOp(GL_KEEP, GL_KEEP, GL_REPLACE);
+for (All DrawableObjects){
+   glStencilFunc(GL_ALWAYS, drawableObject.getID(), 0xFF);
+   drawArray(...);
+}
+Následně po kliknutí myši do scény načteme data z frame bufferu a zjistíme číslo tělesa na aktuální pozici.
+
+//načtení ID a pozice ve světových souřadnicích
+GLbyte color[4];
+GLfloat depth;
+GLuint index;
+ 
+GLint x = (GLint)cursor.x;
+GLint y = (GLint)cursor.y;
+ 
+int newy = camera->getResolution().y – y;
+ 
+glReadPixels(x, newy, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, color);
+glReadPixels(x, newy, 1, 1, GL_DEPTH_COMPONENT, GL_FLOAT, &depth);
+glReadPixels(x, newy, 1, 1, GL_STENCIL_INDEX, GL_UNSIGNED_INT, &index);
+ 
+printf("Clicked on pixel %d, %d, color %02hhx%02hhx%02hhx%02hhx, depth
+%f, stencil index %u\n", x, y, color[0], color[1], color[2], color[3], depth, index);
+ 
+//Můžeme nastavit vybrané těleso scena->setSelect(index-1);
+ 
+//Můžeme vypočíst pozici v globálním souřadném systému.  
+glm::vec3 screenX = glm::vec3(x, newy, depth);
+glm::mat4 view;
+glm::mat4 projection;
+glm::vec4 viewPort = glm::vec4(0, 0, getResolution().x, getResolution().y);
+glm::vec3 pos = glm::unProject(screenX, view, projection, viewPort);
+ 
+printf("unProject [%f,%f,%f]\n", pos.x, pos.y, pos.z);
+ 
+4. Funkce knihovny GLM unProject() umožňuje pohodlně převézt bod zpět do lokálního nebo globálního souřadného systému. Vypočteme inverzní matice a provedeme inverzní transformace (souřadnice bodu získaného z obrazovky a zetová souřadnice ze z-bufferu) nám to umožňují.
+
+
+Cvičení 10
+
+Úterní cvičení.
+Protože úterní cvičení tento týden odpadlo, můžete se zůčastnit některého ze cvičení ve středu nebo ve čtvrtek. Pokud byste se chtěli pouze podívat na svou písemku, můžete se zastavit ideálně o přestávce mezi hodinami.
+
+1. Použití více světelných zdrojů a následný výpočet podle Phongova osvětlovacího modelu.
+
+Fragment shader
+
+#define MAX_LIGHTS 4
+struct light
+{
+  vec4 position;
+  vec4 diffuse;
+  ...
+};
+...
+uniform light lights[MAX_LIGHTS];
+...
+void main() {
+  for (int index = 0; index < numberOfLights; index++) // for all light sources
+  {
+    ...
+    lights[index].diffuse
+    ...
+  }
+}
+A následné zasílání jednotlivých hodnot.
+...
+shader->send("lights[0].position", glm::vec4(0.0, 0.0, 0.0, 1.0));
+...
+shader->send("lights[1].position", glm::vec4(10.0, 0.0, 5.0, 1.0));
+...
+shader->send("lights[0].specular", glm::vec4(1.0, 1.0, 1.0, 1.0));
+...
+shader->send("numberOfLights", 3);
+ 
+2.  Uniform Buffer Object (UBO)
+
+V OpenGL/GLSL máme možnost poslat jednotlivé hodnoty hromadně a využít Uniform Buffer Object (UBO). Toto řešení je vhodné, pokud chceme všechna světla předat shaderu najednou.
+
+#define MAX_LIGHTS 4
+struct Light
+{
+    vec4 position;
+    vec4 diffuse;
+    vec4 specular;
+};
+
+layout (std140) uniform LightBuffer
+{
+    Light lights[MAX_LIGHTS];
+};
+
+uniform int numberOfLights;
+3. Rozšiřte naší aplikaci o různé typy světel (bodové, směrové a reflektor). 
+
+Vytvořte scénu se světluškami v lese, více bodových světel. Světlušky by měly mít náhodný pohyb. 
+
+ 
+4. Přidejte možnost zapnutí a vypnutí reflektoru (baterky ve scéně), ten by se měl chovat tak, že kopíruje pozici kamery a svítí směrem, kterým se díváme. 
+
+    float spot = dot(normalize(spotDir), -lightVector);
+    if (spot < 0.99) {
+       spec = 0; diff = 0;
+    }
+
+
+
+Při procházení lesa si budeme moci zapnout baterku. 
+
+Cvičení 11
+Zvýrazněno
+Poznámka:
+   1. termín písemné části – v zápočtovém týdnu, po přednášce (pondělí 7. 12. 2026 v 9:00). 
+   2. termín písemné části – čtvrtek 7. ledna 2027, 9:00–10:30, místnost EC2.
+   3. termín bude upřesněn později podle počtu studentů.
+
+      
+
+1. Upravte pohyb tak, aby se tělesa mohly pohybovat po Bézierově kubice, která je zadaná čtyřmi body (kubika) (v případě více bodů, lze pak zadat složitější křivku, vykreslujte křivku po obloucích (jednotlivých kubikách)). 
+
+ 
+  glm::mat4 A = glm::mat4(glm::vec4(-1.0, 3.0, -3.0, 1.0),
+                            glm::vec4(3.0, -6.0, 3.0, 0),
+                            glm::vec4(-3.0, 3.0, 0, 0),
+                            glm::vec4(1, 0, 0, 0));
+
+    std::cout << glm::to_string(A) << std::endl;
+
+    glm::mat4x3 B = glm::mat4x3( glm::vec3(0, 0, 0),
+                                 glm::vec3(2, 2, 0),
+                                 glm::vec3(4, 4, 0),
+                                 glm::vec3(6, 0, 0));
+
+  
+    float t = 0.5f;
+    
+    glm::vec4 parameters = glm::vec4(t * t * t, t * t, t, 1.0f);
+
+    glm::vec3 p = parameters * A * glm::transpose(B);
+    cout << "t = " << t << " P=[ " << p[0] << ", " << p[1] << ", " << p[2] << "]" << endl;
+2. Můžete si přidat další modely vhodné do vaši scény (např. překážky jako je zeď apod.). 

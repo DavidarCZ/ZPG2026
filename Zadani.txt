@@ -195,3 +195,170 @@ Souhrn
 Splněno/Nesplněno - krátký popis vysvětlující řešení ve vašem zdrojovém kódu a teorii.
 Splněno/Nesplněno - krátký popis vysvětlující řešení ve vašem zdrojovém kódu a teorii.
 Splněno/Nesplněno - krátký popis vysvětlující řešení ve vašem zdrojovém kódu a teorii.
+
+Zadání 9
+
+Rozšiřte stávající projekt o možnosti interaktivní práce s objekty ve 3D scéně v souladu s postupy a principy, které byly představeny a vysvětleny během přednášky.
+
+Picking – identifikace objektů ve scéně:
+a) Přidejte možnost přiřazování unikátních ID (čísel) jednotlivým 3D modelům ve scéně.
+b) Implementujte interaktivní výběr těchto modelů pomocí kurzoru myši a kliknutí (použití stencil bufferu).
+
+Unproject – převod souřadnic:
+a) Implementujte převod bodu ze souřadnicového systému obrazovky (Screen Space) do světových souřadnic (World Space) pomocí funkce unProject() z knihovny GLM.
+b) Na zadaný bod ve světových souřadnicích vložte vhodný model.
+
+Vytvořte možnost zadat pohybující se model a následně jej označit:
+a) Označte například kurzorem myši dvě různé pozice bodů ve scéně, mezi kterými se začně pohybovat zvolený model (použijte parametrické vyjádření přímky s parametrem t v rozsahu ⟨0,1⟩). Vzorec pro parametrické vyjádření přímky budeme mít na příští písemce.
+b) Pokud kliknete na pohybující se model dojde k určité interakci (např. se tento model smaže, popřípadě něco jiného).
+c) Zda má jít o vkládání, nebo identifikaci objektů, můžete změnit například stisknutím vhodných kláves.
+d) Přidejte vhodně možnost interakce (vkládání a výběru) objektů do scény s lesem nebo do scény s učebnou EB408.
+
+
+Poznámka Na přednášce (pokud nám zbude chvilka času) si opět napíšeme krátký test na ověření základních znalosti (první test nedopadl nejlépe).
+
+Odevzdání úkolu
+
+Odešlete zdrojové soubory, shadery a modely (neposílejte knihovny).
+
+Přiložte prosím screeny obrazovky s jednotlivými úkoly a pojmenujte je login_1.png ... až login_X.png (pokud má bod více části přidejte písmena a,b,c atd.).
+
+Na společný Discord server (https://discord.gg/NMvNZaRmgN) nahrajte ukázku.
+
+Souhrn
+
+Splněno/Nesplněno - krátký popis vysvětlující řešení ve vašem zdrojovém kódu a teorii.
+Splněno/Nesplněno - krátký popis vysvětlující řešení ve vašem zdrojovém kódu a teorii.
+Splněno/Nesplněno - krátký popis vysvětlující řešení ve vašem zdrojovém kódu a teorii.
+...
+
+Zadání 10
+
+Rozšiřte stávající projekt o možnost použití více světelných zdrojů (a různých typů). Při implementaci vycházejte z teorie probrané na přednášce.
+
+Do projektu přidejte možnost vytvářet a používat více světelných zdrojů současně:
+a) Bodové světlo (Point Light).
+b) Směrové světlo (Directional Light).
+c) Reflektor (Spot Light).
+
+
+Implementace baterky hráče:
+a) Přidejte do projektu další světelný zdroj typu Spot Light, který bude simulovat baterku hráče. Bude spojená s kamerou a osvětlovat prostor ve směru pohledu hráče.
+b) Vyzkoušejte různé způsoby vykreslení světelného kuželu a různé varianty postupného zeslabování světla směrem k jeho okrajům. Zaměřte se na dosažení přirozeného a realistického vzhledu.
+
+
+Demonstrační scéna:
+a) Vytvořte vhodnou scénu (např. noční les), ve které demonstrujte probrané části např. formou nějaké hry (použijte interakci, pohyb modelů atd.).
+b) Použijte více světel různých typů (světlušky s náhodným pohybem, žárovka, lampa apod.).
+c) Při tvorbě scény se zaměřte na realistický a vizuálně působivý vzhled, vhodnou kombinaci barev a textur. Pokuste se vhodně nastavit intenzitu a dosah jednotlivých světel apod.
+
+
+Poznámka
+
+Odevzdání úkolu
+
+Odešlete zdrojové soubory, shadery a modely (neposílejte knihovny).
+
+Přiložte prosím screeny obrazovky s jednotlivými úkoly a pojmenujte je login_1.png ... až login_X.png (pokud má bod více části přidejte písmena a,b,c atd.).
+
+Na společný Discord server (https://discord.gg/NMvNZaRmgN) nahrajte ukázku.
+
+Souhrn
+
+Splněno/Nesplněno - krátký popis vysvětlující řešení ve vašem zdrojovém kódu a teorii.
+Splněno/Nesplněno - krátký popis vysvětlující řešení ve vašem zdrojovém kódu a teorii.
+Splněno/Nesplněno - krátký popis vysvětlující řešení ve vašem zdrojovém kódu a teorii.
+...
+
+Zadání 11
+
+Vyzkoušejte si praktické použití Bézierovy křivky a ověřte si její vlastnosti a chování.
+
+Kubická Bézierova křivka:
+a) Vytvořte dynamickou transformaci, které zadáte čtyři řídicí body. Transformace bude počítat pohyb po kubické Bézierově křivce.
+b) Zadané řídící body se pokuste vykreslit vhodným modelem (např. malou kuličkou nebo jiným vhodným modelem). Následně umožněte měnit jejich pozice.
+
+
+Bézierova spline křivka:
+a) Rozšiřte možnosti projektu o obecnou Bézierovu spline křivku složenou z kubických Bézierových křivek, tedy z více navazujících kubických Bézierových segmentů. Na cvičení byla tato problematika demonstrována například na fontech v Blenderu.
+
+
+Derivace Bézierovy křivky:
+a) Pro konkrétní bod na křivce (určený parametrem t) vypočítejte tečný vektor (pomocí derivace) a objekt pohybující se po křivce orientujte podle jeho směru. Jak ovlivňuje vykreslování volba spojitosti? (C⁰, G¹ nebo C¹).
+
+Vykreslování více modelů pomocí instancování:
+a) U modelů, kterých se ve scéně nachází větší počet (např. stromy, tráva apod.), využijte vykreslování pomocí instancí (instancing), abyste snížili počet volání drawCall. Použijte prakticky u stromů a trávy. Vygenerujte VBO obsahující modelové matice jednotlivých instancí a využijte jej k jejich vykreslení pomocí jediného volání drawCall.
+
+Poznámka UPDATE: Využijte prosím instance naplno (vykresle třeba 10000 stromů nebo modelů trávy a nikoli 20).
+
+Pro demonstraci vytvořte vhodnou scénu, na které bude možné předvést použití Bézierových spline křivek. Můžete například generovat dráhu pro 3D model (např. automobil nebo vlak), který se bude pohybovat po zadané spline křivce (lze ji použít pro vykreslení cesty nebo kolejí) a zároveň se bude správně natáčet podle vypočteného tečného vektoru.
+Projekty budeme obhajovat dva týdny, deadline nastaven až na 6.12. Úkol musíte samozřejmě odevzdat před obhajobou projektu (platí pro ty kdo odevzdávají projekt v prvním týdnu a nikoli až v tom zápočtovém).
+
+Odevzdání úkolu
+
+Odešlete zdrojové soubory, shadery a modely (neposílejte knihovny).
+
+Přiložte prosím screeny obrazovky s jednotlivými úkoly a pojmenujte je login_1.png ... až login_X.png (pokud má bod více části přidejte písmena a,b,c atd.).
+
+Na společný Discord server (https://discord.gg/NMvNZaRmgN) nahrajte ukázku.
+
+Souhrn
+
+Splněno/Nesplněno - krátký popis vysvětlující řešení ve vašem zdrojovém kódu a teorii.
+Splněno/Nesplněno - krátký popis vysvětlující řešení ve vašem zdrojovém kódu a teorii.
+Splněno/Nesplněno - krátký popis vysvětlující řešení ve vašem zdrojovém kódu a teorii.
+...
+
+Finální Odevzdání
+
+Abychom si ulehčili obhajoby zápočtu (a vyhnuli se davům před učebnou), poprosím o zapsání na konkrétní termín Sdílený dokument. Pokud to bude možné, zapište se na hodinu, na kterou jste oficiálně zapsáni podle rozvrhu. Na zapsané hodině budeme projekt obhajovat (pokud se nedomluvíme jinak), a to podle pořadí zapsání ve sdíleném dokumentu.
+
+Před obhajobou projektu si prosím projděte probraná témata i teorii a odevzdejte tento úkol tak, že bude obsahovat co jste vytvořili, co jste nestihli a případně co jste udělali navíc.
+Probraná témata
+Osvětlovací modely (Lambert, Phong, Blinnův–Phongův)
+Modelovací transformace
+Zobrazovací transformace
+Projekční transformace
+Skládání transformací
+Afinní a projektivní prostor
+Textury (UV souřadnice, mapování)
+Skybox (skydome)
+Základní typy světel (bodové, směrové, reflektor)
+Reflektor (baterka)
+Materiál
+Více shader programů
+Identifikace objektů (picking)
+Unproject
+Řešení viditelnosti (Z-buffer, malířův algoritmus)
+Popis a načítání modelů
+Generovaný model loginu
+Bézierová křivka
+Spline křivky
+Instancing
+Příklad odevzdání tohoto úkolu (mimo zdrojový kód) může vypadat takto:
+Zpracovaná témata
+Phongův osvětlovací model - krátký popis (kde a jak jste ho pooužili)
+Modelovací transformace - krátký popis
+Zobrazovací transformace - krátký popis
+Projekční transformace - krátký popis
+Skládání transformací - krátký popis
+Afinní a projektivní prostor - krátký popis
+Textury (UV souřadnice, mapování) - krátký popis
+Základní typy světel (více světel, bodové, směrové, reflektor) - krátký popis
+Reflektor (baterka) - - krátký popis
+Materiál - krátký popis
+Více shader programů - krátký popis
+Identifikace objektů (picking) - krátký popis
+Unproject - krátký popis
+Generovaný model loginu - krátký popis
+Instancing - krátký popis
+Nezpracovaná témata
+Řešení viditelnosti (Z-buffer, malířův algoritmus)
+Bézierová kubika (popř. Ferguson)
+Spline křivky
+Skybox (skydome)
+Zpracovaná témata mimo probranou látku
+Normálové mapování - krátký popis
+Výpočet stínů - krátký popis
+Pseudonáhodné funkce - krátký popis
+Multiplayer - krátký popis

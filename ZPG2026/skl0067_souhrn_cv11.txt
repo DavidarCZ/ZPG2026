@@ -1,0 +1,9 @@
+1) Splněno - Bézierova kubika, transformace TransformBezier počítá P(t) = [t^3 t^2 t 1] * A * B^T (matice A ze cvičení, B = 4 řídicí body), řídicí body jsou kuličky a jdou přesunout (select klik na bod, place klik na zem, Q/E výška)
+
+2) Splněno - Bézierova spline, BezierSpline drží 3n+1 bodů = n navazujících kubik, parametr u v <0,1> se rozdělí na segment a lokální t, uzavřená trať pro vláček
+
+3) Splněno - derivace P'(t) = [3t^2 2t 1 0] * A * B^T je tečna, model se natáčí atan2 podle tečny (vláček, Suzi), klávesa C přepíná spojitost C0 (zlom) / G1 (stejný směr, skok rychlosti) / C1 (stejný směr i délka, plynulé)
+
+4) Splněno - instancing, druhé VBO s maticemi instancí (atributy 4-7, glVertexAttribDivisor 1), glDrawArraysInstanced, v lese 10000 keřů a 1000 stromů = 2 draw cally, FPS v ImGui
+
+5) Splněno - scéna Track (šipkou na 12): vláček po spline, Suzi po kubice ze cvičení, koleje z kuliček, zdi (zed.obj) jako překážky

@@ -19,11 +19,6 @@ enum class CameraMovement {
 	DOWN
 };
 
-enum class CameraChangeType {
-	VIEW,
-	PROJECTION
-};
-
 class Camera : public Observable {
 public:
 	Camera(const glm::vec3& position = glm::vec3(0.0f), float yaw = Settings::Camera::YAW, float pitch = Settings::Camera::PITCH);
@@ -40,11 +35,10 @@ public:
 	glm::vec3 getPosition() const { return position; }
 	glm::vec3 getFront() const { return front; }
 	float getFOV() const { return fov; }
-	CameraChangeType getLastChangeType() const { return lastChangeType; }
 
 private:
 	void updateCameraVectors();
-	void changed(CameraChangeType type);
+	void changed();
 
 	glm::vec3 position;
 	glm::vec3 front = glm::vec3(0.0f, 0.0f, -1.0f);
@@ -56,5 +50,4 @@ private:
 	float pitch;
 	float fov = Settings::Camera::FOV;
 	float aspectRatio = static_cast<float>(Settings::Window::WIDTH) / static_cast<float>(Settings::Window::HEIGHT);
-	CameraChangeType lastChangeType = CameraChangeType::VIEW;
 };

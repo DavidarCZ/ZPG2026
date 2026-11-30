@@ -1,0 +1,5 @@
+1) Splněno - tři typy světel (bodové, směrové, reflektor), polymorfní upload() pošle každé světlo do pole lights[] v shaderu, v cyklu se podle typu spočítá L a útlum 1/(kc + kl*d + kq*d^2)
+
+2) Splněno - baterka = reflektor kopírující polohu a směr kamery (Observer), F zapne/vypne, G přepíná okraj kuželu: ostrý, lineární clamp((dotLF - alpha)/(beta - alpha), 0, 1), smoothstep
+
+3) Splněno - noční les: měsíc (směrové), 40 světlušek s náhodným pohybem (bodové), 2 lampy (reflektor dolů), tráva s texturou, hra: chyť kliknutím 10 světlušek, počet a čas vypisuje ImGui, klik na lampu ji zapne/vypne

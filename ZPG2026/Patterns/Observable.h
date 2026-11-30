@@ -7,7 +7,6 @@
 
 #include "Observer.h"
 #include <vector>
-#include <algorithm>
 
 class Observable {
 private:
@@ -20,7 +19,12 @@ public:
 		this->observers.push_back(observer);
 	}
 	void removeObserver(Observer* observer) {
-		this->observers.erase(std::remove(observers.begin(), observers.end(), observer), observers.end());
+		for (size_t i = 0; i < this->observers.size(); i++) {
+			if (this->observers[i] == observer) {
+				this->observers.erase(this->observers.begin() + i);
+				return;
+			}
+		}
 	}
 	void notify() {
 		for (Observer* observer : observers) {

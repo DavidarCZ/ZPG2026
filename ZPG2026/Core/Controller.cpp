@@ -8,34 +8,6 @@
 #include "App.h"
 #include "Camera.h"
 
-namespace {
-	struct MovementKey
-	{
-		int key;
-		CameraMovement movement;
-	};
-
-	const MovementKey MOVEMENT_KEYS[] = {
-		{ GLFW_KEY_W, CameraMovement::FORWARD },
-		{ GLFW_KEY_S, CameraMovement::BACKWARD },
-		{ GLFW_KEY_A, CameraMovement::LEFT },
-		{ GLFW_KEY_D, CameraMovement::RIGHT },
-		{ GLFW_KEY_SPACE, CameraMovement::UP },
-		{ GLFW_KEY_LEFT_SHIFT, CameraMovement::DOWN }
-	};
-
-	int keyToSceneIndex(int key)
-	{
-		if (key == GLFW_KEY_0) {
-			return 9;
-		}
-		if (key >= GLFW_KEY_1 && key <= GLFW_KEY_9) {
-			return key - GLFW_KEY_1;
-		}
-		return -1;
-	}
-}
-
 Controller::Controller(App* app) : app(app)
 {
 }
@@ -53,20 +25,24 @@ void Controller::attach(GLFWwindow* window)
 void Controller::update(float deltaTime)
 {
 	Camera& camera = this->app->getCamera();
-	for (const MovementKey& binding : MOVEMENT_KEYS) {
-		if (this->movementHeld[static_cast<size_t>(binding.movement)]) {
-			camera.processKeyboard(binding.movement, deltaTime);
-		}
-	}
+	if (this->forwardHeld) camera.processKeyboard(CameraMovement::FORWARD, deltaTime);
+	if (this->backwardHeld) camera.processKeyboard(CameraMovement::BACKWARD, deltaTime);
+	if (this->leftHeld) camera.processKeyboard(CameraMovement::LEFT, deltaTime);
+	if (this->rightHeld) camera.processKeyboard(CameraMovement::RIGHT, deltaTime);
+	if (this->upHeld) camera.processKeyboard(CameraMovement::UP, deltaTime);
+	if (this->downHeld) camera.processKeyboard(CameraMovement::DOWN, deltaTime);
 }
 
 void Controller::handleKey(GLFWwindow* window, int key, int action)
 {
-	for (const MovementKey& binding : MOVEMENT_KEYS) {
-		if (binding.key == key) {
-			this->movementHeld[static_cast<size_t>(binding.movement)] = action != GLFW_RELEASE;
-			return;
-		}
+	const bool held = action != GLFW_RELEASE;
+	switch (key) {
+	case GLFW_KEY_W: this->forwardHeld = held; return;
+	case GLFW_KEY_S: this->backwardHeld = held; return;
+	case GLFW_KEY_A: this->leftHeld = held; return;
+	case GLFW_KEY_D: this->rightHeld = held; return;
+	case GLFW_KEY_SPACE: this->upHeld = held; return;
+	case GLFW_KEY_LEFT_SHIFT: this->downHeld = held; return;
 	}
 
 	if (action != GLFW_PRESS) {
@@ -86,9 +62,24 @@ void Controller::handleKey(GLFWwindow* window, int key, int action)
 	case GLFW_KEY_R:
 		this->app->cycleResizeMode();
 		break;
+	case GLFW_KEY_M:
+		this->app->cycleClickMode();
+		break;
+	case GLFW_KEY_F:
+		this->app->toggleFlashlight();
+		break;
+	case GLFW_KEY_G:
+		this->app->cycleFlashlightEdge();
+		break;
+	case GLFW_KEY_0:
+		this->app->setCurrentScene(9);
+		break;
 	default:
-		if (keyToSceneIndex(key) >= 0) {
-			this->app->setCurrentScene(keyToSceneIndex(key));
+		if (key >= GLFW_KEY_1 && key <= GLFW_KEY_9) {
+			this->app->setCurrentScene(key - GLFW_KEY_1);
+		}
+		else {
+			this->app->sceneKey(key);
 		}
 		break;
 	}
@@ -114,8 +105,15 @@ void Controller::handleCursorPosition(double x, double y)
 	this->app->getCamera().processMouseMovement(xOffset, yOffset);
 }
 
-void Controller::handleMouseButton(int button, int action)
+void Controller::handleMouseButton(GLFWwindow* window, int button, int action)
 {
+	if (button == GLFW_MOUSE_BUTTON_LEFT && action == GLFW_PRESS) {
+		double x, y;
+		glfwGetCursorPos(window, &x, &y);
+		this->app->requestClick(x, y);
+		return;
+	}
+
 	if (button != GLFW_MOUSE_BUTTON_RIGHT) {
 		return;
 	}
@@ -141,7 +139,7 @@ void Controller::cursorPositionCallback(GLFWwindow* window, double x, double y)
 
 void Controller::mouseButtonCallback(GLFWwindow* window, int button, int action, int mods)
 {
-	from(window)->handleMouseButton(button, action);
+	from(window)->handleMouseButton(window, button, action);
 }
 
 void Controller::scrollCallback(GLFWwindow* window, double xOffset, double yOffset)

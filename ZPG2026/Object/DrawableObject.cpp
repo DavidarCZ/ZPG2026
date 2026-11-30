@@ -117,21 +117,33 @@ void DrawableObject::draw(const RenderContext& context)
 	this->shaderProgram->setUniform("viewMatrix", context.viewMatrix);
 	this->shaderProgram->setUniform("projectionMatrix", context.projectionMatrix);
 
-	// Normals use the inverse transpose, otherwise non-uniform scaling bends them
-	this->shaderProgram->setOptionalUniform("normalMatrix", glm::transpose(glm::inverse(glm::mat3(modelMatrix))));
-	this->shaderProgram->setOptionalUniform("cameraPosition", context.cameraPosition);
+	this->shaderProgram->setUniform("normalMatrix", glm::transpose(glm::inverse(glm::mat3(modelMatrix))));
+	this->shaderProgram->setUniform("cameraPosition", context.cameraPosition);
 
 	this->shaderProgram->applyMaterial(this->materialValue);
 	if (this->textureValue) {
 		this->textureValue->bind();
-		this->shaderProgram->setOptionalUniform("textureUnitID", this->textureValue->getUnit());
-		this->shaderProgram->setOptionalUniform("useTexture", 1);
-		this->shaderProgram->setOptionalUniform("textureScale", this->textureRepeat);
+		this->shaderProgram->setUniform("textureUnitID", this->textureValue->getUnit());
+		this->shaderProgram->setUniform("useTexture", 1);
+		this->shaderProgram->setUniform("textureScale", this->textureRepeat);
 	}
 	if (context.lights) {
 		this->shaderProgram->applyLights(*context.lights);
 	}
 
-	this->model->draw();
+	this->drawModel();
 	this->shaderProgram->unuse();
+}
+
+void DrawableObject::drawModel()
+{
+	this->model->draw();
+}
+
+DrawableObject& DrawableObject::uniform(const char* name, int value)
+{
+	if (this->shaderProgram != nullptr) {
+		this->shaderProgram->setUniform(name, value);
+	}
+	return *this;
 }

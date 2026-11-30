@@ -3,17 +3,13 @@
  *
  * @author SKL0067
  **/
-#include "Scene.h"
+#include "LoginScene.h"
 
-class LoginScene : public Scene
+LoginScene::LoginScene() : Scene("Login model (cv3)")
 {
-public:
-	LoginScene() : Scene("Login model (cv3)") {}
+}
 
-	void build() override
-	{
-		addSignature();
-	}
-};
-
-REGISTER_SCENE(LoginScene, 3)
+void LoginScene::build()
+{
+	addSignature();
+}

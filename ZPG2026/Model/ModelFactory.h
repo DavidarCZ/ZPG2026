@@ -32,12 +32,14 @@ enum class Mesh {
 	WHITEBOARD,
 	ROOM,
 	DOOR,
+	WALL
 };
 
 class ModelFactory
 {
 public:
 	static Model* create(Mesh mesh);
-	// Any file Assimp can read (OBJ, FBX, ...), loaded as position + normal + uv
+
+private:
 	static Model* load(const std::string& file);
 };

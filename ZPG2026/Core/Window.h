@@ -16,6 +16,7 @@ class Window
 		GLFWwindow* getHandle() const;
 		bool shouldClose() const;
 		void getFramebufferSize(int& outWidth, int& outHeight) const;
+		void getSize(int& outWidth, int& outHeight) const;
 		void setTitle(const char* title);
 		void swapBuffers();
 	private:

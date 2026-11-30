@@ -1,12 +1,3 @@
-Souhrn - zadání 8 (SKL0067)
+1) Splněno - textury s stb
 
-Ovládání: 0 = učebna EB408, šipka vpravo z učebny = scéna s texturami a skyboxem.
-
-1a) Splněno - knihovna stb_image (Dependencies/include/stb_image.h). Třída Texture načte obrázek (stbi_load, převrácení podle osy y kvůli počátku uv vlevo dole), nahraje ho na GPU (glTexImage2D), vytvoří mipmapy (glGenerateMipmap), nastaví GL_REPEAT a trilineární filtr GL_LINEAR_MIPMAP_LINEAR. Model s uv souřadnicemi: VertexLayout::POSITION_NORMAL_UV, uv na lokaci 3. Modely Shrek, Fiona a záchod se načítají z OBJ přes Assimp (ModelFactory::load). Ve fragment shaderu texture(textureUnitID, uv) nahradí barvu povrchu, osvětlení (Phong/Blinn) zůstává.
-1b) Splněno - každá textura dostane vlastní texturovací jednotku (Texture::nextUnit, glActiveTexture(GL_TEXTURE0 + unit)); objekt před kreslením svou texturu naváže a pošle číslo jednotky do uniformy textureUnitID. Počet jednotek se vypíše při startu (GL_MAX_TEXTURE_IMAGE_UNITS). Ve scéně jsou Shrek, Fiona, záchod a podlaha, každý s jinou texturou.
-1c) Splněno - skybox: cubemapa ze 6 obrázků (GL_TEXTURE_CUBE_MAP_POSITIVE_X + i), krychle skybox.obj, samplerCube s 3D směrem jako souřadnicí. Kreslí se jako první s glDepthMask(GL_FALSE) a z pohledové matice se bere jen rotace (mat4(mat3(view))), takže se pohybuje s kamerou a nikdy nic nezakryje. GL_TEXTURE_CUBE_MAP_SEAMLESS proti švům.
-
-2a) Splněno - učebna EB408 (EB408.obj) s dveřmi a tabulí z LMS (exportováno z Blenderu do OBJ). Dveře jsou posunuté do otvoru v zadní stěně, tabule je už v modelu natočená do +x, proto je jen posunutá na levou boční stěnu (x = -3,28), login nad ní je otočený o 90° kolem osy y.
-2b) Splněno - další modely: Shrek, Fiona, rotující Země, login.
-2c) Splněno - tabule má vlastní texturu T_Whiteboard_ZPG.png s Phongovým osvětlovacím modelem, útlumem, normálovou maticí a příkladem nekomutativity násobení matic. Text je dopsaný do části textury, na kterou se mapuje plocha tabule (v = 0 až 0,568).
-2d) Video - TODO (nahrát na Discord).
+2) Splněno - učebna EB408 a další modely

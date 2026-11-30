@@ -28,6 +28,15 @@ public:
 	void setPosition(const glm::vec3& newPosition) { position = newPosition; }
 	void setAttenuation(const Attenuation& newAttenuation) { attenuation = newAttenuation; }
 
+	void upload(ShaderProgram& program, const std::string& name) const override {
+		Light::upload(program, name);
+		program.setUniform((name + "type").c_str(), static_cast<int>(LightType::POINT));
+		program.setUniform((name + "position").c_str(), position);
+		program.setUniform((name + "constant").c_str(), attenuation.constant);
+		program.setUniform((name + "linear").c_str(), attenuation.linear);
+		program.setUniform((name + "quadratic").c_str(), attenuation.quadratic);
+	}
+
 private:
 	glm::vec3 position;
 	Attenuation attenuation;

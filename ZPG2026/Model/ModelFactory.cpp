@@ -5,8 +5,6 @@
  **/
 #include "ModelFactory.h"
 
-#include "Model.h"
-
 #include "../models/triangle.h"
 #include "../models/rectangle.h"
 #include "../models/plain.h"
@@ -22,6 +20,7 @@
 #include "../models/earth.h"
 #include "../models/moon.h"
 #include "../models/rocket.h"
+#include "../models/plain_textured.h"
 
 #include <assimp/cimport.h>
 #include <assimp/postprocess.h>
@@ -29,47 +28,28 @@
 #include <stdexcept>
 #include <vector>
 
-namespace {
-	template <std::size_t N>
-	int countVertices(const float (&vertices)[N], int floatsPerVertex)
-	{
-		return static_cast<int>(N) / floatsPerVertex;
-	}
-
-	// position, normal, uv
-	const float texturedPlain[] = {
-		1.0f, 0.0f, 1.0f,	0.0f, 1.0f, 0.0f,	0.0f, 0.0f,
-		1.0f, 0.0f, -1.0f,	0.0f, 1.0f, 0.0f,	1.0f, 0.0f,
-		-1.0f, 0.0f, -1.0f,	0.0f, 1.0f, 0.0f,	1.0f, 1.0f,
-
-		-1.0f, 0.0f, 1.0f,	0.0f, 1.0f, 0.0f,	0.0f, 1.0f,
-		1.0f, 0.0f, 1.0f,	0.0f, 1.0f, 0.0f,	0.0f, 0.0f,
-		-1.0f, 0.0f, -1.0f,	0.0f, 1.0f, 0.0f,	1.0f, 1.0f
-	};
-}
-
 Model* ModelFactory::create(Mesh mesh)
 {
 	switch (mesh) {
-	case Mesh::TRIANGLE:	return new Model(triangle, countVertices(triangle, 6), VertexLayout::POSITION_NORMAL);
-	case Mesh::RECTANGLE:	return new Model(rectangle, countVertices(rectangle, 6), VertexLayout::POSITION_NORMAL);
-	case Mesh::PLAIN:		return new Model(plain, countVertices(plain, 6), VertexLayout::POSITION_NORMAL);
-	case Mesh::SPHERE:		return new Model(sphere, countVertices(sphere, 6), VertexLayout::POSITION_NORMAL);
-	case Mesh::SUZI_FLAT:	return new Model(suziFlat, countVertices(suziFlat, 6), VertexLayout::POSITION_NORMAL);
-	case Mesh::SUZI_SMOOTH:	return new Model(suziSmooth, countVertices(suziSmooth, 6), VertexLayout::POSITION_NORMAL);
-	case Mesh::TREE:		return new Model(tree, countVertices(tree, 6), VertexLayout::POSITION_NORMAL);
-	case Mesh::BUSHES:		return new Model(bushes, countVertices(bushes, 6), VertexLayout::POSITION_NORMAL);
-	case Mesh::GIFT:		return new Model(gift, countVertices(gift, 6), VertexLayout::POSITION_NORMAL);
-	case Mesh::LOGIN:		return new Model(login, countVertices(login, 6), VertexLayout::POSITION_NORMAL);
-	case Mesh::CLOCK:		return new Model(clockModel, countVertices(clockModel, 9), VertexLayout::POSITION_NORMAL_COLOR);
-	case Mesh::SUN:			return new Model(sun, countVertices(sun, 9), VertexLayout::POSITION_COLOR_NORMAL);
-	case Mesh::EARTH:		return new Model(earth, countVertices(earth, 9), VertexLayout::POSITION_COLOR_NORMAL);
-	case Mesh::MOON:		return new Model(moon, countVertices(moon, 9), VertexLayout::POSITION_COLOR_NORMAL);
+	case Mesh::TRIANGLE:	return new Model(triangle, sizeof(triangle) / sizeof(float), VertexLayout::POSITION_NORMAL);
+	case Mesh::RECTANGLE:	return new Model(rectangle, sizeof(rectangle) / sizeof(float), VertexLayout::POSITION_NORMAL);
+	case Mesh::PLAIN:		return new Model(plain, sizeof(plain) / sizeof(float), VertexLayout::POSITION_NORMAL);
+	case Mesh::SPHERE:		return new Model(sphere, sizeof(sphere) / sizeof(float), VertexLayout::POSITION_NORMAL);
+	case Mesh::SUZI_FLAT:	return new Model(suziFlat, sizeof(suziFlat) / sizeof(float), VertexLayout::POSITION_NORMAL);
+	case Mesh::SUZI_SMOOTH:	return new Model(suziSmooth, sizeof(suziSmooth) / sizeof(float), VertexLayout::POSITION_NORMAL);
+	case Mesh::TREE:		return new Model(tree, sizeof(tree) / sizeof(float), VertexLayout::POSITION_NORMAL);
+	case Mesh::BUSHES:		return new Model(bushes, sizeof(bushes) / sizeof(float), VertexLayout::POSITION_NORMAL);
+	case Mesh::GIFT:		return new Model(gift, sizeof(gift) / sizeof(float), VertexLayout::POSITION_NORMAL);
+	case Mesh::LOGIN:		return new Model(login, sizeof(login) / sizeof(float), VertexLayout::POSITION_NORMAL);
+	case Mesh::CLOCK:		return new Model(clockModel, sizeof(clockModel) / sizeof(float), VertexLayout::POSITION_NORMAL_COLOR);
+	case Mesh::SUN:			return new Model(sun, sizeof(sun) / sizeof(float), VertexLayout::POSITION_COLOR_NORMAL);
+	case Mesh::EARTH:		return new Model(earth, sizeof(earth) / sizeof(float), VertexLayout::POSITION_COLOR_NORMAL);
+	case Mesh::MOON:		return new Model(moon, sizeof(moon) / sizeof(float), VertexLayout::POSITION_COLOR_NORMAL);
 	case Mesh::ROCKET: {
 		const std::vector<float> vertices = generateRocketVertices();
-		return new Model(vertices.data(), static_cast<int>(vertices.size() / 9), VertexLayout::POSITION_NORMAL_COLOR);
+		return new Model(vertices.data(), vertices.size(), VertexLayout::POSITION_NORMAL_COLOR);
 	}
-	case Mesh::PLAIN_TEXTURED:	return new Model(texturedPlain, countVertices(texturedPlain, 8), VertexLayout::POSITION_NORMAL_UV);
+	case Mesh::PLAIN_TEXTURED:	return new Model(plainTextured, sizeof(plainTextured) / sizeof(float), VertexLayout::POSITION_NORMAL_UV);
 	case Mesh::SHREK:			return load("models/shrek.obj");
 	case Mesh::FIONA:			return load("models/fiona.obj");
 	case Mesh::TOILET:			return load("models/toiled.obj");
@@ -77,6 +57,7 @@ Model* ModelFactory::create(Mesh mesh)
 	case Mesh::WHITEBOARD:		return load("models/Whiteboard.obj");
 	case Mesh::ROOM:			return load("models/EB408.obj");
 	case Mesh::DOOR:			return load("models/Door.obj");
+	case Mesh::WALL:			return load("models/zed.obj");
 	}
 	return nullptr;
 }
@@ -98,7 +79,14 @@ Model* ModelFactory::load(const std::string& file)
 				const aiVector3D& p = mesh->mVertices[i];
 				const aiVector3D n = mesh->HasNormals() ? mesh->mNormals[i] : aiVector3D(0.0f, 1.0f, 0.0f);
 				const aiVector3D uv = mesh->HasTextureCoords(0) ? mesh->mTextureCoords[0][i] : aiVector3D(0.0f);
-				vertices.insert(vertices.end(), { p.x, p.y, p.z, n.x, n.y, n.z, uv.x, uv.y });
+				vertices.push_back(p.x);
+				vertices.push_back(p.y);
+				vertices.push_back(p.z);
+				vertices.push_back(n.x);
+				vertices.push_back(n.y);
+				vertices.push_back(n.z);
+				vertices.push_back(uv.x);
+				vertices.push_back(uv.y);
 			}
 		}
 	}
@@ -107,5 +95,5 @@ Model* ModelFactory::load(const std::string& file)
 	if (vertices.empty()) {
 		throw std::runtime_error("Model " + file + " contains no triangles");
 	}
-	return new Model(vertices.data(), static_cast<int>(vertices.size() / 8), VertexLayout::POSITION_NORMAL_UV);
+	return new Model(vertices.data(), vertices.size(), VertexLayout::POSITION_NORMAL_UV);
 }

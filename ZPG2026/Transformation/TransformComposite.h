@@ -10,7 +10,7 @@
 class TransformComposite : public Transform {
 public:
 	~TransformComposite() override {
-		for (auto t : transforms) {
+		for (Transform* t : transforms) {
 			delete t;
 		}
 		transforms.clear();
@@ -26,7 +26,7 @@ public:
 
 	glm::mat4 getMatrix() const override {
 		glm::mat4 result(1.0f);
-		for (auto t : transforms) {
+		for (Transform* t : transforms) {
 			if (t) {
 				result = result * t->getMatrix();
 			}

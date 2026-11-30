@@ -10,7 +10,7 @@
 #include <stdexcept>
 #include <string>
 
-Shader::Shader(ShaderType type, const char* shaderFile)
+Shader::Shader(GLenum shaderType, const char* shaderFile)
 {
 	std::ifstream file(shaderFile);
 	if (!file.is_open()) {
@@ -18,7 +18,7 @@ Shader::Shader(ShaderType type, const char* shaderFile)
 	}
 	const std::string shaderCode((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
 
-	this->shaderID = glCreateShader(type == ShaderType::VERTEX ? GL_VERTEX_SHADER : GL_FRAGMENT_SHADER);
+	this->shaderID = glCreateShader(shaderType);
 	if (this->shaderID == 0) {
 		throw std::runtime_error("Unable to create shader.");
 	}

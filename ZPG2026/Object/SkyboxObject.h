@@ -7,9 +7,7 @@
 
 #include "DrawableObject.h"
 
-// Unit cube around the camera with a cubemap, drawn first and without writing depth,
-// so everything else in the scene is drawn over it
-class SkyboxObject final : public DrawableObject
+class SkyboxObject : public DrawableObject
 {
 public:
 	SkyboxObject(ShaderProgram* program, Model* model, Texture* cubemap)

@@ -30,5 +30,6 @@ namespace Settings {
 		constexpr float FAR_PLANE = 200.0f;
 	}
 
+	constexpr int MAX_LIGHTS = 64;
 	constexpr bool PrintVersionInfo = true;
 }

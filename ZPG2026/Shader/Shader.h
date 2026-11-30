@@ -7,17 +7,13 @@
 
 #include <glad/gl.h>
 
-enum class ShaderType {
-	VERTEX,
-	FRAGMENT
-};
-
 class Shader
 {
-	public:
-		Shader(ShaderType type, const char* shaderFile);
-		~Shader();
-		void attachItself(GLuint programID) const;
-	private:
-		GLuint shaderID = 0;
+public:
+	Shader(GLenum shaderType, const char* shaderFile);
+	~Shader();
+	void attachItself(GLuint programID) const;
+
+private:
+	GLuint shaderID = 0;
 };

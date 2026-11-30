@@ -96,9 +96,6 @@
     <ClCompile Include="Scene\Scene.cpp">
       <Filter>Scene</Filter>
     </ClCompile>
-    <ClCompile Include="Scene\SceneRegistry.cpp">
-      <Filter>Scene</Filter>
-    </ClCompile>
     <ClCompile Include="Scene\SolarSystemScene.cpp">
       <Filter>Scene</Filter>
     </ClCompile>
@@ -106,6 +103,9 @@
       <Filter>Scene</Filter>
     </ClCompile>
     <ClCompile Include="Scene\TextureScene.cpp">
+      <Filter>Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="Scene\TrackScene.cpp">
       <Filter>Scene</Filter>
     </ClCompile>
     <ClCompile Include="Scene\TriangleScene.cpp">
@@ -120,11 +120,17 @@
     <ClCompile Include="Shader\ShaderProgram.cpp">
       <Filter>Shader</Filter>
     </ClCompile>
+    <ClCompile Include="Texture\CubemapTexture.cpp">
+      <Filter>Texture</Filter>
+    </ClCompile>
     <ClCompile Include="Texture\Texture.cpp">
       <Filter>Texture</Filter>
     </ClCompile>
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Dependencies Sources\gl.c">
+      <Filter>Dependencies</Filter>
+    </ClCompile>
+    <ClCompile Include="Dependencies Sources\stb_image.cpp">
       <Filter>Dependencies</Filter>
     </ClCompile>
     <ClCompile Include="Dependencies Sources\imgui.cpp">
@@ -162,10 +168,16 @@
     <ClInclude Include="Core\Window.h">
       <Filter>Core</Filter>
     </ClInclude>
+    <ClInclude Include="Light\DirectionalLight.h">
+      <Filter>Light</Filter>
+    </ClInclude>
     <ClInclude Include="Light\Light.h">
       <Filter>Light</Filter>
     </ClInclude>
     <ClInclude Include="Light\PointLight.h">
+      <Filter>Light</Filter>
+    </ClInclude>
+    <ClInclude Include="Light\SpotLight.h">
       <Filter>Light</Filter>
     </ClInclude>
     <ClInclude Include="Material\Material.h">
@@ -186,16 +198,55 @@
     <ClInclude Include="Object\SkyboxObject.h">
       <Filter>Object</Filter>
     </ClInclude>
+    <ClInclude Include="Object\InstancedObject.h">
+      <Filter>Object</Filter>
+    </ClInclude>
     <ClInclude Include="Patterns\Observable.h">
       <Filter>Patterns</Filter>
     </ClInclude>
     <ClInclude Include="Patterns\Observer.h">
       <Filter>Patterns</Filter>
     </ClInclude>
+    <ClInclude Include="Scene\BallScene.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene\ClassroomScene.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene\ForestScene.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene\LightingModelsScene.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene\LoginScene.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene\NightForestScene.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene\NormalsScene.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
     <ClInclude Include="Scene\Scene.h">
       <Filter>Scene</Filter>
     </ClInclude>
-    <ClInclude Include="Scene\SceneRegistry.h">
+    <ClInclude Include="Scene\Scenes.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene\SolarSystemScene.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene\SpecularScene.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene\TextureScene.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene\TrackScene.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene\TriangleScene.h">
       <Filter>Scene</Filter>
     </ClInclude>
     <ClInclude Include="Shader\Shader.h">
@@ -206,6 +257,9 @@
     </ClInclude>
     <ClInclude Include="Shader\ShaderProgram.h">
       <Filter>Shader</Filter>
+    </ClInclude>
+    <ClInclude Include="Texture\CubemapTexture.h">
+      <Filter>Texture</Filter>
     </ClInclude>
     <ClInclude Include="Texture\Texture.h">
       <Filter>Texture</Filter>
@@ -223,6 +277,21 @@
       <Filter>Transformation</Filter>
     </ClInclude>
     <ClInclude Include="Transformation\TransformIdentity.h">
+      <Filter>Transformation</Filter>
+    </ClInclude>
+    <ClInclude Include="Transformation\TransformLineMovement.h">
+      <Filter>Transformation</Filter>
+    </ClInclude>
+    <ClInclude Include="Transformation\TransformBezier.h">
+      <Filter>Transformation</Filter>
+    </ClInclude>
+    <ClInclude Include="Transformation\BezierSpline.h">
+      <Filter>Transformation</Filter>
+    </ClInclude>
+    <ClInclude Include="Transformation\TransformSplinePoint.h">
+      <Filter>Transformation</Filter>
+    </ClInclude>
+    <ClInclude Include="Transformation\TransformControlPoint.h">
       <Filter>Transformation</Filter>
     </ClInclude>
     <ClInclude Include="Transformation\TransformReference.h">
@@ -262,6 +331,9 @@
       <Filter>models</Filter>
     </ClInclude>
     <ClInclude Include="models\plain.h">
+      <Filter>models</Filter>
+    </ClInclude>
+    <ClInclude Include="models\plain_textured.h">
       <Filter>models</Filter>
     </ClInclude>
     <ClInclude Include="models\rectangle.h">
@@ -333,6 +405,9 @@
       <Filter>shaders\fragment</Filter>
     </None>
     <None Include="shaders\lit.vert">
+      <Filter>shaders\vertex</Filter>
+    </None>
+    <None Include="shaders\lit_instanced.vert">
       <Filter>shaders\vertex</Filter>
     </None>
     <None Include="shaders\lit_wrong_normals.vert">

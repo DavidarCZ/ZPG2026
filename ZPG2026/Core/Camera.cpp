@@ -34,7 +34,7 @@ void Camera::processKeyboard(CameraMovement direction, float deltaTime)
 	case CameraMovement::DOWN:		position -= up * velocity; break;
 	}
 
-	changed(CameraChangeType::VIEW);
+	changed();
 }
 
 void Camera::processMouseMovement(float xOffset, float yOffset, bool constrainPitch)
@@ -47,13 +47,13 @@ void Camera::processMouseMovement(float xOffset, float yOffset, bool constrainPi
 	}
 
 	updateCameraVectors();
-	changed(CameraChangeType::VIEW);
+	changed();
 }
 
 void Camera::processMouseScroll(float yOffset)
 {
 	fov = glm::clamp(fov - yOffset, 1.0f, Settings::Camera::FOV);
-	changed(CameraChangeType::PROJECTION);
+	changed();
 }
 
 void Camera::updateAspectRatio(float width, float height)
@@ -63,7 +63,7 @@ void Camera::updateAspectRatio(float width, float height)
 	}
 
 	aspectRatio = width / height;
-	changed(CameraChangeType::PROJECTION);
+	changed();
 }
 
 void Camera::reset(const glm::vec3& newPosition, float newYaw, float newPitch)
@@ -73,8 +73,7 @@ void Camera::reset(const glm::vec3& newPosition, float newYaw, float newPitch)
 	pitch = newPitch;
 	fov = Settings::Camera::FOV;
 	updateCameraVectors();
-	changed(CameraChangeType::PROJECTION);
-	changed(CameraChangeType::VIEW);
+	changed();
 }
 
 void Camera::updateCameraVectors()
@@ -88,8 +87,7 @@ void Camera::updateCameraVectors()
 	up = glm::normalize(glm::cross(right, front));
 }
 
-void Camera::changed(CameraChangeType type)
+void Camera::changed()
 {
-	lastChangeType = type;
 	notify();
 }
