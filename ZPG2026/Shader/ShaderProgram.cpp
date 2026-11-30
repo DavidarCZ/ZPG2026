@@ -5,12 +5,10 @@
  **/
 #include "ShaderProgram.h"
 
-#include "../Material/Material.h"
-#include "../Light/Light.h"
-#include "../Utils/Constants.h"
 #include <glm/gtc/type_ptr.hpp>
 #include <stdexcept>
 #include <string>
+#include <vector>
 
 ShaderProgram::ShaderProgram(const char* vertexFile, const char* fragmentFile)
 	: vertexShader(GL_VERTEX_SHADER, vertexFile),
@@ -99,27 +97,4 @@ void ShaderProgram::setUniform(const char* name, const glm::mat4& value)
 	if (location != -1) {
 		glUniformMatrix4fv(location, 1, GL_FALSE, glm::value_ptr(value));
 	}
-}
-
-void ShaderProgram::applyMaterial(const Material& material)
-{
-	this->setUniform("objectColor", material.getColor());
-	this->setUniform("colorMode", static_cast<int>(material.getColorSource()));
-	this->setUniform("material.ambient", material.getAmbient());
-	this->setUniform("material.diffuse", material.getDiffuse());
-	this->setUniform("material.specular", material.getSpecular());
-	this->setUniform("material.shininess", material.getShininess());
-}
-
-void ShaderProgram::applyLights(const std::vector<Light*>& lights)
-{
-	int count = 0;
-	for (Light* light : lights) {
-		if (!light->isEnabled() || count >= Settings::MAX_LIGHTS) {
-			continue;
-		}
-		light->upload(*this, "lights[" + std::to_string(count) + "].");
-		count++;
-	}
-	this->setUniform("lightCount", count);
 }

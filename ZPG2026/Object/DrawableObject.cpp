@@ -10,7 +10,9 @@
 #include "../Transformation/TransformScale.h"
 #include "../Transformation/TransformDynamicRotation.h"
 #include "../Transformation/TransformReference.h"
+#include "../Utils/Constants.h"
 #include <glm/gtc/type_ptr.hpp>
+#include <string>
 
 DrawableObject::DrawableObject(ShaderProgram* program, Model* model)
 {
@@ -120,7 +122,7 @@ void DrawableObject::draw(const RenderContext& context)
 	this->shaderProgram->setUniform("normalMatrix", glm::transpose(glm::inverse(glm::mat3(modelMatrix))));
 	this->shaderProgram->setUniform("cameraPosition", context.cameraPosition);
 
-	this->shaderProgram->applyMaterial(this->materialValue);
+	this->materialValue.upload(*this->shaderProgram);
 	if (this->textureValue) {
 		this->textureValue->bind();
 		this->shaderProgram->setUniform("textureUnitID", this->textureValue->getUnit());
@@ -128,7 +130,7 @@ void DrawableObject::draw(const RenderContext& context)
 		this->shaderProgram->setUniform("textureScale", this->textureRepeat);
 	}
 	if (context.lights) {
-		this->shaderProgram->applyLights(*context.lights);
+		this->uploadLights(*context.lights);
 	}
 
 	this->drawModel();
@@ -138,6 +140,19 @@ void DrawableObject::draw(const RenderContext& context)
 void DrawableObject::drawModel()
 {
 	this->model->draw();
+}
+
+void DrawableObject::uploadLights(const std::vector<Light*>& lights)
+{
+	int count = 0;
+	for (Light* light : lights) {
+		if (!light->isEnabled() || count >= Settings::MAX_LIGHTS) {
+			continue;
+		}
+		light->upload(*this->shaderProgram, "lights[" + std::to_string(count) + "].");
+		count++;
+	}
+	this->shaderProgram->setUniform("lightCount", count);
 }
 
 DrawableObject& DrawableObject::uniform(const char* name, int value)

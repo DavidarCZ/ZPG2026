@@ -56,6 +56,7 @@ public:
 
 protected:
 	virtual void drawModel();
+	void uploadLights(const std::vector<Light*>& lights);
 
 	int id = 0;
 	ShaderProgram* shaderProgram;

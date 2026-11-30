@@ -5,6 +5,7 @@
  **/
 #pragma once
 
+#include "../Shader/ShaderProgram.h"
 #include <glm/vec3.hpp>
 
 enum class ColorSource {
@@ -37,6 +38,15 @@ public:
 	Material& setSpecular(const glm::vec3& value) { specular = value; return *this; }
 	Material& setShininess(float value) { shininess = value; return *this; }
 	Material& setColorSource(ColorSource value) { colorSource = value; return *this; }
+
+	void upload(ShaderProgram& program) const {
+		program.setUniform("objectColor", color);
+		program.setUniform("colorMode", static_cast<int>(colorSource));
+		program.setUniform("material.ambient", ambient);
+		program.setUniform("material.diffuse", diffuse);
+		program.setUniform("material.specular", specular);
+		program.setUniform("material.shininess", shininess);
+	}
 
 private:
 	glm::vec3 color;

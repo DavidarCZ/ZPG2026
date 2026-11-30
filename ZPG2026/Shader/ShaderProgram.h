@@ -8,10 +8,6 @@
 #include "Shader.h"
 
 #include <glm/glm.hpp>
-#include <vector>
-
-class Material;
-class Light;
 
 class ShaderProgram
 {
@@ -27,9 +23,6 @@ public:
 	void setUniform(const char* name, const glm::vec3& value);
 	void setUniform(const char* name, const glm::mat3& value);
 	void setUniform(const char* name, const glm::mat4& value);
-
-	void applyMaterial(const Material& material);
-	void applyLights(const std::vector<Light*>& lights);
 
 private:
 	GLint findUniform(const char* name) const;
