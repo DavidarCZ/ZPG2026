@@ -76,6 +76,7 @@ StyleCopReport.xml
 *.ilk
 *.meta
 *.obj
+!ZPG2026/models/*.obj
 *.iobj
 *.pch
 *.pdb
