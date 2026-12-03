@@ -1,1 +1,0 @@
-Kromě toho, že nám projektivní prostor automaticky zavádí homogenní složku pro perspektivní projekci, tak tuto složku využijeme i při operacích násobení matic. Dříve zmíněná perspektivní projekce nám umožní vytvořit scénu se vzdálenými objekty, tak jak je vnímáme v realitě.
