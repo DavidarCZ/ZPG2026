@@ -5,11 +5,11 @@
  **/
 #pragma once
 
-class Observable;
+class Subject;
 
 class Observer {
 public:
 	virtual ~Observer() = default;
 
-	virtual void update(Observable* observable) = 0;
+	virtual void notify(Subject* subject) = 0;
 };

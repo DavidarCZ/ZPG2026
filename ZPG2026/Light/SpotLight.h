@@ -17,8 +17,8 @@ enum class SpotEdge {
 class SpotLight : public PointLight
 {
 public:
-	SpotLight(const glm::vec3& position, const glm::vec3& direction, float cutOffDegrees, float outerCutOffDegrees, const glm::vec3& color = glm::vec3(1.0f), float intensity = 1.0f, const Attenuation& attenuation = Attenuation())
-		: PointLight(position, color, intensity, attenuation), direction(glm::normalize(direction)), cutOff(glm::cos(glm::radians(cutOffDegrees))), outerCutOff(glm::cos(glm::radians(outerCutOffDegrees)))
+	SpotLight(const glm::vec3& position, const glm::vec3& direction, float innerAngleDegrees, float outerAngleDegrees, const glm::vec3& color = glm::vec3(1.0f), float intensity = 1.0f, const Attenuation& attenuation = Attenuation())
+		: PointLight(position, color, intensity, attenuation), direction(glm::normalize(direction)), alpha(glm::cos(glm::radians(outerAngleDegrees))), beta(glm::cos(glm::radians(innerAngleDegrees)))
 	{}
 
 	const glm::vec3& getDirection() const { return direction; }
@@ -30,14 +30,14 @@ public:
 		PointLight::upload(program, name);
 		program.setUniform((name + "type").c_str(), static_cast<int>(LightType::SPOT));
 		program.setUniform((name + "direction").c_str(), direction);
-		program.setUniform((name + "cutOff").c_str(), cutOff);
-		program.setUniform((name + "outerCutOff").c_str(), outerCutOff);
+		program.setUniform((name + "alpha").c_str(), alpha);
+		program.setUniform((name + "beta").c_str(), beta);
 		program.setUniform((name + "edge").c_str(), static_cast<int>(edge));
 	}
 
 private:
 	glm::vec3 direction;
-	float cutOff;
-	float outerCutOff;
+	float alpha;
+	float beta;
 	SpotEdge edge = SpotEdge::LINEAR;
 };

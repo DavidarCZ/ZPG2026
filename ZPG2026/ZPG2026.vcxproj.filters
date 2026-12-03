@@ -186,7 +186,7 @@
     <ClInclude Include="Object\InstancedObject.h">
       <Filter>Object</Filter>
     </ClInclude>
-    <ClInclude Include="Patterns\Observable.h">
+    <ClInclude Include="Patterns\Subject.h">
       <Filter>Patterns</Filter>
     </ClInclude>
     <ClInclude Include="Patterns\Observer.h">

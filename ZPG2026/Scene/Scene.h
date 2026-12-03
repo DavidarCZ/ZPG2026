@@ -48,7 +48,7 @@ public:
 	const CameraStart& getCameraStart() const { return cameraStart; }
 
 	void setCamera(Camera* sceneCamera);
-	void update(Observable* observable) override;
+	void notify(Subject* subject) override;
 
 	DrawableObject& add(Mesh mesh, Shading shading);
 	DrawableObject& add(DrawableObject* object);
@@ -61,7 +61,7 @@ public:
 	PointLight& addPointLight(const glm::vec3& position, const glm::vec3& color = glm::vec3(1.0f), float intensity = 1.0f,
 		const Attenuation& attenuation = Attenuation());
 	DirectionalLight& addDirectionalLight(const glm::vec3& direction, const glm::vec3& color = glm::vec3(1.0f), float intensity = 1.0f);
-	SpotLight& addSpotLight(const glm::vec3& position, const glm::vec3& direction, float cutOffDegrees, float outerCutOffDegrees, const glm::vec3& color = glm::vec3(1.0f),
+	SpotLight& addSpotLight(const glm::vec3& position, const glm::vec3& direction, float innerAngleDegrees, float outerAngleDegrees, const glm::vec3& color = glm::vec3(1.0f),
 		float intensity = 1.0f, const Attenuation& attenuation = Attenuation());
 	void addFlashlight();
 	void toggleFlashlight();

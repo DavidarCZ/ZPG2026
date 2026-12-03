@@ -210,7 +210,7 @@
     <ClInclude Include="Object\DrawableObject.h" />
     <ClInclude Include="Object\SkyboxObject.h" />
     <ClInclude Include="Object\InstancedObject.h" />
-    <ClInclude Include="Patterns\Observable.h" />
+    <ClInclude Include="Patterns\Subject.h" />
     <ClInclude Include="Patterns\Observer.h" />
     <ClInclude Include="Scene\BallScene.h" />
     <ClInclude Include="Scene\ClassroomScene.h" />

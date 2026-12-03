@@ -4,7 +4,7 @@ Modelovací transformace - posun, rotace, změna měřítka (glm::translate/rota
 Zobrazovací transformace - kamera glm::lookAt(eye, eye + front, up), pohyb WASD a myší (yaw, pitch), view matice se posílá shaderům přes Observer
 Projekční transformace - glm::perspective(fov, aspect, near, far), při změně okna se přepočítá aspect a viewport
 Skládání transformací - návrhový vzor Composite (TransformComposite), na pořadí záleží (T*R točí na místě, R*T obíhá počátek), sluneční soustava přes attachTo, Měsíc obíhá Zemi (scéna 3)
-Afinní a projektivní prostor - body jako vec4(x, y, z, 1), vektory s w = 0, homogenní souřadnice v maticích 4x4, ve shaderu dělení w (worldPosition4.xyz / w)
+Afinní a projektivní prostor - body jako vec4(x, y, z, 1), vektory s w = 0, homogenní souřadnice v maticích 4x4, ve shaderu dělení w (worldPos4.xyz / worldPos4.w)
 Normálová matice - transpose(inverse(mat3(M))), počítá se v C++ a posílá jako uniform normalMatrix (u instancí ve vertex shaderu)
 Textury (UV souřadnice, mapování) - stb_image, glTexImage2D + mipmapy, GL_REPEAT, každá textura ve své texturovací jednotce, uv * textureScale pro opakování (učebna EB408 ve scéně 6, tráva v nočním lese a u trati)
 Skybox - cubemapa ze 6 obrázků, view bez posunu mat4(mat3(view)), kreslí se první bez zápisu do hloubky (glDepthMask)

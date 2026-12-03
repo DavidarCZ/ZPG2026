@@ -5,15 +5,15 @@
  **/
 #include "Camera.h"
 
-Camera::Camera(const glm::vec3& position, float yaw, float pitch)
-	: position(position), yaw(yaw), pitch(pitch)
+Camera::Camera(const glm::vec3& eye, float yaw, float pitch)
+	: eye(eye), yaw(yaw), pitch(pitch)
 {
 	updateCameraVectors();
 }
 
 glm::mat4 Camera::getViewMatrix() const
 {
-	return glm::lookAt(position, position + front, up);
+	return glm::lookAt(eye, eye + target, up);
 }
 
 glm::mat4 Camera::getProjectionMatrix() const
@@ -26,12 +26,12 @@ void Camera::processKeyboard(CameraMovement direction, float deltaTime)
 	const float velocity = Settings::Camera::SPEED * deltaTime;
 
 	switch (direction) {
-	case CameraMovement::FORWARD:	position += front * velocity; break;
-	case CameraMovement::BACKWARD:	position -= front * velocity; break;
-	case CameraMovement::LEFT:		position -= right * velocity; break;
-	case CameraMovement::RIGHT:		position += right * velocity; break;
-	case CameraMovement::UP:		position += up * velocity; break;
-	case CameraMovement::DOWN:		position -= up * velocity; break;
+	case CameraMovement::FORWARD:	eye += target * velocity; break;
+	case CameraMovement::BACKWARD:	eye -= target * velocity; break;
+	case CameraMovement::LEFT:		eye -= right * velocity; break;
+	case CameraMovement::RIGHT:		eye += right * velocity; break;
+	case CameraMovement::UP:		eye += up * velocity; break;
+	case CameraMovement::DOWN:		eye -= up * velocity; break;
 	}
 
 	changed();
@@ -66,9 +66,9 @@ void Camera::updateAspectRatio(float width, float height)
 	changed();
 }
 
-void Camera::reset(const glm::vec3& newPosition, float newYaw, float newPitch)
+void Camera::reset(const glm::vec3& newEye, float newYaw, float newPitch)
 {
-	position = newPosition;
+	eye = newEye;
 	yaw = newYaw;
 	pitch = newPitch;
 	fov = Settings::Camera::FOV;
@@ -78,16 +78,16 @@ void Camera::reset(const glm::vec3& newPosition, float newYaw, float newPitch)
 
 void Camera::updateCameraVectors()
 {
-	glm::vec3 newFront;
-	newFront.x = cos(glm::radians(yaw)) * cos(glm::radians(pitch));
-	newFront.y = sin(glm::radians(pitch));
-	newFront.z = sin(glm::radians(yaw)) * cos(glm::radians(pitch));
-	front = glm::normalize(newFront);
-	right = glm::normalize(glm::cross(front, worldUp));
-	up = glm::normalize(glm::cross(right, front));
+	glm::vec3 newTarget;
+	newTarget.x = cos(glm::radians(yaw)) * cos(glm::radians(pitch));
+	newTarget.y = sin(glm::radians(pitch));
+	newTarget.z = sin(glm::radians(yaw)) * cos(glm::radians(pitch));
+	target = glm::normalize(newTarget);
+	right = glm::normalize(glm::cross(target, worldUp));
+	up = glm::normalize(glm::cross(right, target));
 }
 
 void Camera::changed()
 {
-	notify();
+	notifyAll();
 }

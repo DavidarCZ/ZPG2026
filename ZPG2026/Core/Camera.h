@@ -5,7 +5,7 @@
  **/
 #pragma once
 
-#include "../Patterns/Observable.h"
+#include "../Patterns/Subject.h"
 #include "../Utils/Constants.h"
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
@@ -19,9 +19,9 @@ enum class CameraMovement {
 	DOWN
 };
 
-class Camera : public Observable {
+class Camera : public Subject {
 public:
-	Camera(const glm::vec3& position = glm::vec3(0.0f), float yaw = Settings::Camera::YAW, float pitch = Settings::Camera::PITCH);
+	Camera(const glm::vec3& eye = glm::vec3(0.0f), float yaw = Settings::Camera::YAW, float pitch = Settings::Camera::PITCH);
 
 	glm::mat4 getViewMatrix() const;
 	glm::mat4 getProjectionMatrix() const;
@@ -30,18 +30,18 @@ public:
 	void processMouseMovement(float xOffset, float yOffset, bool constrainPitch = true);
 	void processMouseScroll(float yOffset);
 	void updateAspectRatio(float width, float height);
-	void reset(const glm::vec3& newPosition, float newYaw = Settings::Camera::YAW, float newPitch = Settings::Camera::PITCH);
+	void reset(const glm::vec3& newEye, float newYaw = Settings::Camera::YAW, float newPitch = Settings::Camera::PITCH);
 
-	glm::vec3 getPosition() const { return position; }
-	glm::vec3 getFront() const { return front; }
+	glm::vec3 getEye() const { return eye; }
+	glm::vec3 getTarget() const { return target; }
 	float getFOV() const { return fov; }
 
 private:
 	void updateCameraVectors();
 	void changed();
 
-	glm::vec3 position;
-	glm::vec3 front = glm::vec3(0.0f, 0.0f, -1.0f);
+	glm::vec3 eye;
+	glm::vec3 target = glm::vec3(0.0f, 0.0f, -1.0f);
 	glm::vec3 up = glm::vec3(0.0f, 1.0f, 0.0f);
 	glm::vec3 right = glm::vec3(1.0f, 0.0f, 0.0f);
 	glm::vec3 worldUp = glm::vec3(0.0f, 1.0f, 0.0f);

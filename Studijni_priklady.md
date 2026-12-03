@@ -104,11 +104,11 @@ Rotace kolem y ze cvičení 3 (`x' = cos·x + sin·z`, `y' = y`, `z' = −sin·x
 
 | Přednáška | Náš kód |
 |---|---|
-| `⟨x, y⟩ = x1·y1 + x2·y2 + x3·y3` | `dot(N, L)` |
-| délka `√(x1² + x2² + x3²)` | `float distance = length(toLight);` |
-| jednotkový vektor `x / délka(x)` | `L = toLight / distance;` · `vec3 N = normalize(worldNormal);` |
-| `cos α = ⟨x, y⟩ / (délka(x) · délka(y))` | pro jednotkové vektory rovnou `cos α = dot(N, L)` → `float NdotL = dot(N, L);` |
-| záporný součin = úhel > 90° | `max(NdotL, 0.0)` |
+| `⟨x, y⟩ = x1·y1 + x2·y2 + x3·y3` | `dot(lightDir, normal)` |
+| délka `√(x1² + x2² + x3²)` | `float dist = length(lights[i].position - worldPos);` |
+| jednotkový vektor `x / délka(x)` | `lightDir = normalize(lights[i].position - worldPos);` · `vec3 normal = normalize(worldNormal);` |
+| `cos α = ⟨x, y⟩ / (délka(x) · délka(y))` | pro jednotkové vektory rovnou `cos α = dot(lightDir, normal)` → `float dotLN = dot(lightDir, normal);` |
+| záporný součin = úhel > 90° | `max(dotLN, 0.0)` |
 
 **Příklady**
 - (přednáška) `u = (1, 0)`, `v = (1, 1)`: `u·v = 1`, délky 1 a √2, `cos α = 1/√2` → **45°**.
@@ -123,8 +123,8 @@ Rotace kolem y ze cvičení 3 (`x' = cos·x + sin·z`, `y' = y`, `z' = −sin·x
 | Přednáška | Náš kód |
 |---|---|
 | afinní bod `[x, y, z]` → `[x, y, z, 1]` (w = 1) | `vec4(position, 1.0)` |
-| transformace bodu maticí 4×4 | `vec4 worldPosition4 = modelMatrix * vec4(position, 1.0);` |
-| zpět do afinního `[xh/w, yh/w, zh/w]` | `worldPosition = worldPosition4.xyz / worldPosition4.w;` |
+| transformace bodu maticí 4×4 | `vec4 worldPos4 = modelMatrix * vec4(vp, 1.0);` |
+| zpět do afinního `[xh/w, yh/w, zh/w]` | `worldPos = worldPos4.xyz / worldPos4.w;` |
 | směr (vektor) = bod v nekonečnu, w = 0 → posun na něj nepůsobí | normálu násobíme jen `mat3` (bez posunu): `worldNormal = normalMatrix * normal;` |
 
 | Vlastnost | euklidovský | afinní | projektivní |
@@ -167,7 +167,7 @@ T(d) =  | 0 1 0 dy |  S(a,b,c) = | 0 b 0 0 |   Rz(α) = | sin α   cos α  0  0 
 - `T(1, 2, 3) · [1, 1, 1, 1] = [2, 3, 4, 1]`; směr `(1, 0, 0, 0)` se nezmění.
 - `S(2, 1, 0.5) · [1, 1, 4, 1] = [2, 1, 2, 1]`.
 - `Rz(90°) · [1, 1, 0, 1] = [−1, 1, 0, 1]`; `Ry(90°) · [1, 0, 0, 1] = [0, 0, −1, 1]`.
-- Matice `diag(1, 1, 1, 5)` (přednáška 6, cvičení 7) → `[x, y, z, 5]` → `[x/5, y/5, z/5]` = zmenšení na 1/5. U `gl_Position` dělí w GPU, u osvětlení to dělá náš řádek `worldPosition4.xyz / worldPosition4.w`.
+- Matice `diag(1, 1, 1, 5)` (přednáška 6, cvičení 7) → `[x, y, z, 5]` → `[x/5, y/5, z/5]` = zmenšení na 1/5. U `gl_Position` dělí w GPU, u osvětlení to dělá náš řádek `worldPos4.xyz / worldPos4.w`.
 
 ---
 
@@ -287,22 +287,22 @@ viditelná půlvýška ve vzdálenosti d:   d · tan(fov/2)
 ---
 
 ## 12. Observer
-*Přednáška 5, cvičení 5 · `Patterns/Observable.h`, `Patterns/Observer.h`, `Core/Camera.cpp`, `Scene/Scene.cpp`*
+*Přednáška 5, cvičení 5 · `Patterns/Subject.h`, `Patterns/Observer.h`, `Core/Camera.cpp`, `Scene/Scene.cpp`*
 
 | Přednáška (diagram) | Náš kód |
 |---|---|
-| Subject | `class Camera : public Observable` |
+| Subject | `class Camera : public Subject` |
 | `observerCollection` | `std::vector<Observer*> observers;` |
-| `attach(Observer)` | `void registerObserver(Observer* observer) { this->observers.push_back(observer); }` |
-| `detach(Observer)` | `void removeObserver(Observer* observer)` |
-| `notifyAll(): for observer in collection: observer.notify()` | `void notify() { for (Observer* observer : observers) { observer->update(this); } }` |
-| změna stavu subjektu | `void Camera::changed() { notify(); }` (volá se po pohybu, myši, zoomu, změně okna) |
+| `attach(Observer)` | `void attach(Observer* observer) { this->observers.push_back(observer); }` |
+| `detach(Observer)` | `void detach(Observer* observer)` |
+| `notifyAll(): for observer in collection: observer.notify()` | `void notifyAll() { for (Observer* observer : observers) { observer->notify(this); } }` |
+| změna stavu subjektu | `void Camera::changed() { notifyAll(); }` (volá se po pohybu, myši, zoomu, změně okna) |
 | Observer | `class Scene : public Observer` |
-| `notify()` u pozorovatele | `void Scene::update(Observable* observable)` |
-| pozorovatel si vezme nový stav | `context.viewMatrix = camera->getViewMatrix();` `context.projectionMatrix = camera->getProjectionMatrix();` `context.cameraPosition = camera->getPosition();` |
-| přihlášení k odběru | `camera->registerObserver(this);` (`Scene::setCamera`) |
+| `notify()` u pozorovatele | `void Scene::notify(Subject* subject)` |
+| pozorovatel si vezme nový stav | `context.viewMatrix = camera->getViewMatrix();` `context.projectionMatrix = camera->getProjectionMatrix();` `context.cameraPosition = camera->getEye();` |
+| přihlášení k odběru | `camera->attach(this);` (`Scene::setCamera`) |
 
-**Rozdíl:** cvičení navrhuje kameru propojit se shader programem, u nás je pozorovatel `Scene` a matice předá objektům při kreslení. Navíc `update` posouvá baterku (cv10).
+**Rozdíl:** cvičení navrhuje kameru propojit se shader programem, u nás je pozorovatel `Scene` a matice předá objektům při kreslení. Navíc `notify` posouvá baterku (cv10).
 
 **Příklad:** W → `processKeyboard` → `changed()` → `notify()` → všech 11 scén dostane `update(camera)`.
 
@@ -318,38 +318,38 @@ viditelná půlvýška ve vzdálenosti d:   d · tan(fov/2)
 | `rs` (zrcadlová odrazivost) | `material.specular` |
 | `h` (lesklost) | `material.shininess` |
 | `Id`, `Is` (barva a intenzita světla) | `lights[i].color` (= barva × intenzita, `getEmittedColor()`) |
-| `n̂` | `vec3 N = normalize(worldNormal);` |
-| `l̂` (směr k světlu) | `L = toLight / distance;` |
-| `ĉ` (směr ke kameře) | `vec3 V = normalize(cameraPosition - worldPosition);` |
-| `I_ambient = Ia · ra` | `vec3 result = material.ambient * base;` |
-| `n̂ · l̂` | `float NdotL = dot(N, L);` |
-| `I_diffuse = Id · rd · max(0, n̂ · l̂)` | `vec3 diffuse = material.diffuse * max(NdotL, 0.0) * base;` |
-| `r̂ = î − 2(n̂ · î) n̂`, kde `î = −l̂` | `vec3 R = reflect(-L, N);` |
-| `max(0, r̂ · ĉ)^h` | `float specularFactor = pow(max(dot(R, V), 0.0), material.shininess);` |
-| `I_specular = Is · rs · max(0, r̂ · ĉ)^h` | `vec3 specular = material.specular * specularFactor;` |
+| `n̂` | `vec3 normal = normalize(worldNormal);` |
+| `l̂` (směr k světlu) | `lightDir = normalize(lights[i].position - worldPos);` |
+| `ĉ` (směr ke kameře) | `vec3 viewDir = normalize(cameraPosition - worldPos);` |
+| `I_ambient = Ia · ra` | `vec3 ambient = material.ambient * objectColor;` |
+| `n̂ · l̂` | `float dotLN = dot(lightDir, normal);` |
+| `I_diffuse = Id · rd · max(0, n̂ · l̂)` | `float diff = max(dotLN, 0.0);` `vec3 diffuse = diff * material.diffuse * objectColor;` |
+| `r̂ = î − 2(n̂ · î) n̂`, kde `î = −l̂` | `vec3 reflectDir = reflect(-lightDir, normal);` |
+| `max(0, r̂ · ĉ)^h` | `float spec = pow(max(dot(viewDir, reflectDir), 0.0), material.shininess);` |
+| `I_specular = Is · rs · max(0, r̂ · ĉ)^h` | `vec3 specular = spec * material.specular;` |
 | `Σ` přes všechna světla | `for (int i = 0; i < lightCount; i++) { ... }` |
-| `Id,i · (…) + Is,i · (…)` pro světlo i | `result += attenuation * lights[i].color * (diffuse + specular);` |
-| `I = Ia·ra + Σ(…)` | `fragColor = vec4(result, 1.0);` |
-| ořez odlesku na odvrácené straně (cvičení 7) | `if (NdotL < 0.0) { specularFactor = 0.0; }` |
-| barva povrchu (vertex color / textura) | `vec3 base = useTexture != 0 ? texture(...).rgb * surfaceColor : surfaceColor;` |
+| `Id,i · (…) + Is,i · (…)` pro světlo i | `finalColor += att * lights[i].color * (diffuse + specular);` |
+| `I = Ia·ra + Σ(…)` | `fragColor = vec4(finalColor, 1.0);` |
+| ořez odlesku na odvrácené straně (cvičení 7) | `if (dotLN < 0.0) { spec = 0.0; }` |
+| barva povrchu (vertex color / textura) | `vec3 objectColor = useTexture != 0 ? texture(...).rgb * surfaceColor : surfaceColor;` |
 
 **Blinn-Phong** (`shaders/blinn.frag`):
 
 | Přednáška | Náš kód |
 |---|---|
-| `ĥ = normalize(l̂ + ĉ)` | `vec3 H = normalize(L + V);` |
-| `max(0, n̂ · ĥ)^h` | `float specularFactor = pow(max(dot(N, H), 0.0), material.shininess);` |
+| `ĥ = normalize(l̂ + ĉ)` | `vec3 halfwayDir = normalize(lightDir + viewDir);` |
+| `max(0, n̂ · ĥ)^h` | `float spec = pow(max(dot(normal, halfwayDir), 0.0), material.shininess);` |
 
-**Lambert** (`shaders/lambert.frag`) = jen řádek s `diffuse`, **ambient** (`ambient.frag`) = jen `material.ambient * base`.
+**Lambert** (`shaders/lambert.frag`) = jen řádek s `diffuse`, **ambient** (`ambient.frag`) = jen `material.ambient * objectColor`.
 
 **Cvičení 6** (ukázka) vs. náš kód:
 
 | Cvičení 6 | Náš kód |
 |---|---|
-| `float dotProduct = max(dot(normalize(lightToVector), normalize(worldNormal)), 0.0);` | `max(NdotL, 0.0)` |
-| `vec4 diffuse = dotProduct * vec4(0.385, 0.647, 0.812, 1.0);` | `material.diffuse * max(NdotL, 0.0) * base` |
-| `vec4 ambient = vec4(0.1, 0.1, 0.1, 1.0);` | `material.ambient * base` |
-| `out_Color = ambient + diffuse;` | `fragColor = vec4(result, 1.0);` |
+| `float dotProduct = max(dot(normalize(lightToVector), normalize(worldNormal)), 0.0);` | `max(dotLN, 0.0)` |
+| `vec4 diffuse = dotProduct * vec4(0.385, 0.647, 0.812, 1.0);` | `diff * material.diffuse * objectColor` |
+| `vec4 ambient = vec4(0.1, 0.1, 0.1, 1.0);` | `material.ambient * objectColor` |
+| `out_Color = ambient + diffuse;` | `fragColor = vec4(finalColor, 1.0);` |
 
 **Příklady**
 - **Lambert** (přednáška 6): `L = [−2, 2, 0, 2]`, `F = [0, 0, 0, 1]`, `n̂ = (0, 1, 0)` → `L = [−1, 1, 0]`, `l̂ = (−1/√2, 1/√2, 0)`, `n̂ · l̂ = 0.7071` → `I_diffuse = (0.7071, 0.7071, 0.7071)`.
@@ -372,7 +372,7 @@ viditelná půlvýška ve vzdálenosti d:   d · tan(fov/2)
 | `glm::mat3 N = glm::transpose(glm::inverse(glm::mat3(M)));` (výpočet na CPU) | `setUniform("normalMatrix", glm::transpose(glm::inverse(glm::mat3(modelMatrix))));` |
 | `mat3 normalMatrix = transpose(inverse(mat3(modelMatrix)));` (na GPU) | `uniform mat3 normalMatrix;` (jen přijmeme hotovou) |
 | `n' = N · n` | `worldNormal = normalMatrix * normal;` |
-| `normalize(...)` | `vec3 N = normalize(worldNormal);` (ve fragment shaderu) |
+| `normalize(...)` | `vec3 normal = normalize(worldNormal);` (ve fragment shaderu) |
 | chyba: normála násobená modelovou maticí | `worldNormal = mat3(modelMatrix) * normal;` (ukázka byla v commitu cv7 až cv11, `lit_wrong_normals.vert`; při úklidu scén odstraněna) |
 
 Odvození (přednáška 6):
@@ -399,14 +399,14 @@ Nᵀ M = I   →   N = (M⁻¹)ᵀ
 | Cvičení 7 | Náš kód |
 |---|---|
 | `float attenuation(float d, float c, float l, float q)` | (počítá se přímo v cyklu) |
-| `d` = vzdálenost světla a fragmentu | `float distance = length(toLight);` |
+| `d` = vzdálenost světla a fragmentu | `float dist = length(lights[i].position - worldPos);` |
 | `c` = konstantní koeficient | `lights[i].constant` ← `Attenuation::constant` |
 | `l` = lineární koeficient | `lights[i].linear` ← `Attenuation::linear` |
 | `q` = kvadratický koeficient | `lights[i].quadratic` ← `Attenuation::quadratic` |
-| `float att = 1.0 / (c + l*d + q*d*d);` | `attenuation = 1.0 / (lights[i].constant + lights[i].linear * distance + lights[i].quadratic * distance * distance);` |
+| `float att = 1.0 / (c + l*d + q*d*d);` | `att = 1.0 / (lights[i].constant + lights[i].linear * dist + lights[i].quadratic * dist * dist);` |
 | `return clamp(att, 0.0, 1.0);` | chybí – u nás `constant ≥ 1`, takže `att ≤ 1` vždy |
 | `attenuation(dist, 1.0, 0.09, 0.032)` | `Attenuation{ 1.0f, 0.09f, 0.032f }` (baterka), `Attenuation{ 1.0f, 0.35f, 0.44f }` (světluška) |
-| použití útlumu | `result += attenuation * lights[i].color * (diffuse + specular);` |
+| použití útlumu | `finalColor += att * lights[i].color * (diffuse + specular);` |
 
 **Příklady** (`1, 0.09, 0.032`): d = 0 → 1.0; d = 1 → 0.891; d = 5 → `1/2.25 = 0.444`; d = 10 → `1/5.1 = 0.196`; d = 20 → `1/15.6 = 0.064`. Světluška d = 2 → `1/3.46 = 0.289`.
 
@@ -417,33 +417,33 @@ Nᵀ M = I   →   N = (M⁻¹)ᵀ
 
 | Přednáška / cvičení | Náš kód |
 |---|---|
-| `#define MAX_LIGHTS 4` | `#define MAX_LIGHTS 8` (shader) a `constexpr int MAX_LIGHTS = 8;` (C++) |
-| `struct light { vec4 position; vec4 diffuse; ... };` | `struct Light { int type; vec3 position; vec3 direction; vec3 color; float constant; float linear; float quadratic; float cutOff; float outerCutOff; };` |
+| `#define MAX_LIGHTS 4` | `#define MAX_LIGHTS 64` (shader) a `constexpr int MAX_LIGHTS = 64;` (C++) |
+| `struct light { vec4 position; vec4 diffuse; ... };` | `struct Light { int type; vec3 position; vec3 direction; vec3 color; float constant; float linear; float quadratic; float alpha; float beta; int edge; };` |
 | `uniform light lights[MAX_LIGHTS];` | `uniform Light lights[MAX_LIGHTS];` |
 | `numberOfLights` | `uniform int lightCount;` |
 | `for (int index = 0; index < numberOfLights; index++)` | `for (int i = 0; i < lightCount; i++)` |
 | `shader->send("lights[0].position", glm::vec4(...));` | `light->upload(*this, "lights[" + std::to_string(count) + "].");` → `program.setUniform((name + "position").c_str(), position);` |
 | `shader->send("numberOfLights", 3);` | `this->setUniform("lightCount", count);` |
 | bodové světlo: poloha + útlum | `class PointLight` – `type = 0`, `position`, `Attenuation` |
-| směrové: jen směr, bez útlumu | `class DirectionalLight` – `type = 1`; shader: `L = normalize(-lights[i].direction);` a `attenuation` zůstane `1.0` |
-| reflektor: poloha + směr + úhel kužele | `class SpotLight : public PointLight` – `type = 2`, `direction`, `cutOff`, `outerCutOff` |
+| směrové: jen směr, bez útlumu | `class DirectionalLight` – `type = 1`; shader: `lightDir = normalize(-lights[i].direction);` a `att` zůstane `1.0` |
+| reflektor: poloha + směr + úhel kužele | `class SpotLight : public PointLight` – `type = 2`, `direction`, `alpha`, `beta` |
 | `dot(v_light, v_fragment) > cos(úhel)` | `float dotLF = dot(normalize(lights[i].direction), -L);` (porovnání s úhly dělá `clamp` níž) |
-| `cos(radians(angle))` | `cutOff(glm::cos(glm::radians(cutOffDegrees)))`, `outerCutOff(glm::cos(glm::radians(outerCutOffDegrees)))` (spočítá se jednou v C++) |
+| `cos(radians(angle))` | `alpha(glm::cos(glm::radians(outerAngleDegrees)))`, `beta(glm::cos(glm::radians(innerAngleDegrees)))` (spočítá se jednou v C++) |
 | cvičení 10: `float spot = dot(normalize(spotDir), -lightVector);` | `float dotLF = dot(normalize(lights[i].direction), -L);` |
-| cvičení 10: `if (spot < 0.99) { spec = 0; diff = 0; }` | za vnějším úhlem vyjde `intens = 0` → `attenuation = 0` → diff i spec 0 |
-| baterka kopíruje kameru (cvičení 10, bod 4) | `flashlight->setPosition(camera->getPosition());` `flashlight->setDirection(camera->getFront());` |
+| cvičení 10: `if (spot < 0.99) { spec = 0; diff = 0; }` | za vnějším úhlem vyjde `intens = 0` → `att = 0` → diff i spec 0 |
+| baterka kopíruje kameru (cvičení 10, bod 4) | `flashlight->setPosition(camera->getEye());` `flashlight->setDirection(camera->getTarget());` |
 | zapnout / vypnout baterku | `flashlight->setEnabled(!flashlight->isEnabled());` (klávesa F); vypnutá se nepošle: `if (!light->isEnabled() ...) continue;` |
 | světlušky, náhodný pohyb | `firefly.light->setPosition(position + toTarget / distance * step);`, nový cíl `randomFireflyPoint()` |
-| měkký okraj: `intens = (dotLF - alpha) / (beta - alpha);` | `float intens = clamp((dotLF - lights[i].outerCutOff) / (lights[i].cutOff - lights[i].outerCutOff), 0.0, 1.0);` |
-| `alpha` = cos vnějšího úhlu (za ním tma) | `lights[i].outerCutOff` ← `outerCutOffDegrees` (baterka 15°) |
-| `beta` = cos vnitřního úhlu (uvnitř naplno) | `lights[i].cutOff` ← `cutOffDegrees` (baterka 10°) |
+| měkký okraj: `intens = (dotLF - alpha) / (beta - alpha);` | `intens = clamp((dotLF - alpha) / (beta - alpha), 0.0, 1.0);` |
+| `alpha` = cos vnějšího úhlu (za ním tma) | `float alpha = lights[i].alpha;` ← `outerAngleDegrees` (baterka 15°) |
+| `beta` = cos vnitřního úhlu (uvnitř naplno) | `float beta = lights[i].beta;` ← `innerAngleDegrees` (baterka 10°) |
 | `intens = clamp(intens, 0.0, 1.0);` | `clamp(…, 0.0, 1.0)` ve stejném řádku |
-| intenzita násobí příspěvek světla | `attenuation *= intens;` → `result += attenuation * lights[i].color * (diffuse + specular);` |
+| intenzita násobí příspěvek světla | `att *= intens;` → `finalColor += att * lights[i].color * (diffuse + specular);` |
 | UBO `layout (std140) uniform LightBuffer` | nemáme (posíláme po jednom) |
 
 **Příklady**
 - Směrové `(0, −1, 0)` na vodorovnou zem `n̂ = (0, 1, 0)`: `l̂ = (0, 1, 0)`, `n̂ · l̂ = 1` všude.
-- Baterka 10° / 15° → `cutOff = 0.985`, `outerCutOff = 0.966`, míří `(0, 0, −1)`: směr `(0.1, 0, −1)` → `dotLF = 0.995` → `(0.995 − 0.966)/0.019 = 1.5` → `clamp` 1.0 (naplno); `dotLF = 0.975` → `0.47` (napůl); `(0.3, 0, −1)` → `0.958` → záporné → 0 (tma).
+- Baterka 10° / 15° → `beta = 0.985`, `alpha = 0.966`, míří `(0, 0, −1)`: směr `(0.1, 0, −1)` → `dotLF = 0.995` → `(0.995 − 0.966)/0.019 = 1.5` → `clamp` 1.0 (naplno); `dotLF = 0.975` → `0.47` (napůl); `(0.3, 0, −1)` → `0.958` → záporné → 0 (tma).
 - Měkký okraj (přednáška 9): `alpha = 0.5`, `beta = 0.6`: `0.9 → 4 → 1.0`, `0.55 → 0.5`; jedna mez `(0.9 − 0.5)/(1 − 0.5) = 0.8`.
 - Noční les: měsíc + 6 světlušek + baterka = 8 = `MAX_LIGHTS`; baterka vypnutá → `lightCount = 7`.
 
@@ -463,9 +463,9 @@ Nᵀ M = I   →   N = (M⁻¹)ᵀ
 | `glTexParameteri(… GL_REPEAT);` | `glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);` (a `_T`) |
 | filtrování | `GL_LINEAR_MIPMAP_LINEAR` (zmenšení), `GL_LINEAR` (zvětšení) |
 | uv souřadnice ve vrcholu (`plainTexture[]`) | `layout (location = 3) in vec2 uv;` |
-| uv mimo ⟨0, 1⟩ → opakování | `textureCoord = uv * textureScale;` |
+| uv mimo ⟨0, 1⟩ → opakování | `texCoord = uv * textureScale;` |
 | sampler = číslo jednotky | `setUniform("textureUnitID", this->textureValue->getUnit());` |
-| barva z textury | `texture(textureUnitID, textureCoord).rgb * surfaceColor` |
+| barva z textury | `texture(textureUnitID, texCoord).rgb * surfaceColor` |
 | více modelů s různými texturami (zadání 8b) | každá textura má vlastní jednotku (`takeNextUnit()`) |
 
 Vzorce: `pixel ≈ (u · šířka, v · výška)`; `GL_REPEAT: u' = u − floor(u)`; počet úrovní mipmap `= floor(log2(max(šířka, výška))) + 1`.

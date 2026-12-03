@@ -69,9 +69,9 @@ Something that moves every frame goes to `void animate(float time, float deltaTi
 | `addSkybox(folder)` | cubemap sky from `posx/negx/posy/negy/posz/negz.jpg` in the folder |
 | `addPointLight(position, color, intensity, Attenuation{kc, kl, kq})` | light owned by the scene, returns it (keep the pointer to move it in `animate`) |
 | `addDirectionalLight(direction, color, intensity)` | light from a direction (sun, moon), no position, no attenuation |
-| `addSpotLight(position, direction, cutOffDegrees, outerCutOffDegrees, color, intensity, Attenuation)` | point light shining inside a cone, full inside the inner angle, fading to zero at the outer angle |
+| `addSpotLight(position, direction, innerAngleDegrees, outerAngleDegrees, color, intensity, Attenuation)` | point light shining inside a cone, full inside the inner angle, fading to zero at the outer angle |
 | `addFlashlight()`, `toggleFlashlight()` | spot light that follows the camera (updated in `Scene::update`, the observer of the camera), off at start |
-| `cycleFlashlightEdge()` | switches the cone edge: `SHARP` (cut at `cutOff`), `LINEAR` (`clamp((dotLF - alpha) / (beta - alpha), 0, 1)`), `SMOOTH` (`smoothstep`) |
+| `cycleFlashlightEdge()` | switches the cone edge: `SHARP` (`dotLF > alpha ? 1 : 0`), `LINEAR` (`clamp((dotLF - alpha) / (beta - alpha), 0, 1)`), `SMOOTH` (`smoothstep`) |
 | `addLightMarker(light, size)` | small glowing sphere that follows a light |
 | `setCameraStart(position, target)` | camera placement when the scene is activated (target optional, default looks along -Z) |
 | `random(min, max)` | random number, the same sequence on every run |

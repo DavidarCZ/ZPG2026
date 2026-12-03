@@ -1,5 +1,5 @@
 /**
- * @file Observable.h
+ * @file Subject.h
  *
  * @author SKL0067
  **/
@@ -8,17 +8,17 @@
 #include "Observer.h"
 #include <vector>
 
-class Observable {
+class Subject {
 private:
 	std::vector<Observer*> observers;
 
 public:
-	virtual ~Observable() = default;
+	virtual ~Subject() = default;
 
-	void registerObserver(Observer* observer) {
+	void attach(Observer* observer) {
 		this->observers.push_back(observer);
 	}
-	void removeObserver(Observer* observer) {
+	void detach(Observer* observer) {
 		for (size_t i = 0; i < this->observers.size(); i++) {
 			if (this->observers[i] == observer) {
 				this->observers.erase(this->observers.begin() + i);
@@ -26,9 +26,9 @@ public:
 			}
 		}
 	}
-	void notify() {
+	void notifyAll() {
 		for (Observer* observer : observers) {
-			observer->update(this);
+			observer->notify(this);
 		}
 	}
 };

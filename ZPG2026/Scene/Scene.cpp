@@ -20,7 +20,7 @@ Scene::Scene(const std::string& name) : name(name)
 Scene::~Scene()
 {
 	if (camera) {
-		camera->removeObserver(this);
+		camera->detach(this);
 	}
 	for (DrawableObject* object : objects) {
 		delete object;
@@ -98,29 +98,29 @@ void Scene::setCamera(Camera* sceneCamera)
 	}
 
 	if (camera) {
-		camera->removeObserver(this);
+		camera->detach(this);
 	}
 
 	camera = sceneCamera;
 	if (camera) {
-		camera->registerObserver(this);
-		update(camera);
+		camera->attach(this);
+		notify(camera);
 	}
 }
 
-void Scene::update(Observable* observable)
+void Scene::notify(Subject* subject)
 {
-	if (observable != camera || !camera) {
+	if (subject != camera || !camera) {
 		return;
 	}
 
 	context.viewMatrix = camera->getViewMatrix();
 	context.projectionMatrix = camera->getProjectionMatrix();
-	context.cameraPosition = camera->getPosition();
+	context.cameraPosition = camera->getEye();
 
 	if (flashlight) {
-		flashlight->setPosition(camera->getPosition());
-		flashlight->setDirection(camera->getFront());
+		flashlight->setPosition(camera->getEye());
+		flashlight->setDirection(camera->getTarget());
 	}
 }
 
@@ -170,10 +170,10 @@ DirectionalLight& Scene::addDirectionalLight(const glm::vec3& direction, const g
 	return *light;
 }
 
-SpotLight& Scene::addSpotLight(const glm::vec3& position, const glm::vec3& direction, float cutOffDegrees, float outerCutOffDegrees,
+SpotLight& Scene::addSpotLight(const glm::vec3& position, const glm::vec3& direction, float innerAngleDegrees, float outerAngleDegrees,
 	const glm::vec3& color, float intensity, const Attenuation& attenuation)
 {
-	SpotLight* light = new SpotLight(position, direction, cutOffDegrees, outerCutOffDegrees, color, intensity, attenuation);
+	SpotLight* light = new SpotLight(position, direction, innerAngleDegrees, outerAngleDegrees, color, intensity, attenuation);
 	lights.push_back(light);
 	return *light;
 }
@@ -183,7 +183,7 @@ void Scene::addFlashlight()
 	flashlight = &addSpotLight(glm::vec3(0.0f), glm::vec3(0.0f, 0.0f, -1.0f), 10.0f, 15.0f, { 1.0f, 0.95f, 0.8f }, 1.5f, Attenuation{ 1.0f, 0.09f, 0.032f });
 	flashlight->setEnabled(false);
 	if (camera) {
-		update(camera);
+		notify(camera);
 	}
 }
 
@@ -214,7 +214,7 @@ void Scene::cycleFlashlightEdge()
 		break;
 	case SpotEdge::SMOOTH:
 		flashlight->setEdge(SpotEdge::SHARP);
-		printf("Flashlight edge: SHARP (dotLF < cutOff means dark)\n");
+		printf("Flashlight edge: SHARP (dotLF > alpha ? 1 : 0)\n");
 		break;
 	}
 }
