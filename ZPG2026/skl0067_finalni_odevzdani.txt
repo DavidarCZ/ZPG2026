@@ -1,32 +1,32 @@
 Zpracovaná témata
-Osvětlovací modely (Lambert, Phong, Blinnův-Phongův) - shadery lambert.frag, phong.frag, blinn.frag (difuzní max(n.l, 0), zrcadlová složka (r.v)^h resp. (n.h)^h), porovnání vedle sebe ve scéně 4, odlesk na odvrácené straně (n.l < 0) se ořezává
-Modelovací transformace - posun, rotace, změna měřítka (glm::translate/rotate/scale) v listech kompozitu, dynamická rotace, pohyb po přímce a po Bézierově křivce
-Zobrazovací transformace - kamera glm::lookAt(eye, eye + front, up), pohyb WASD a myší (yaw, pitch), view matice se posílá shaderům přes Observer
-Projekční transformace - glm::perspective(fov, aspect, near, far), při změně okna se přepočítá aspect a viewport
-Skládání transformací - návrhový vzor Composite (TransformComposite), na pořadí záleží (T*R točí na místě, R*T obíhá počátek), sluneční soustava přes attachTo, Měsíc obíhá Zemi (scéna 3)
-Afinní a projektivní prostor - body jako vec4(x, y, z, 1), vektory s w = 0, homogenní souřadnice v maticích 4x4, ve shaderu dělení w (worldPos4.xyz / worldPos4.w)
-Normálová matice - transpose(inverse(mat3(M))), počítá se v C++ a posílá jako uniform normalMatrix (u instancí ve vertex shaderu)
-Textury (UV souřadnice, mapování) - stb_image, glTexImage2D + mipmapy, GL_REPEAT, každá textura ve své texturovací jednotce, uv * textureScale pro opakování (učebna EB408 ve scéně 6, tráva v nočním lese a u trati)
-Skybox - cubemapa ze 6 obrázků, view bez posunu mat4(mat3(view)), kreslí se první bez zápisu do hloubky (glDepthMask)
-Základní typy světel (více světel, bodové, směrové, reflektor) - pole lights[] v shaderu, každé světlo se nahraje samo (polymorfní upload), bodové s útlumem 1/(kc + kl*d + kq*d^2), směrové jen směr, reflektor kužel (scéna 5)
-Reflektor (baterka) - SpotLight kopíruje polohu a směr kamery, F zapne/vypne, G přepíná okraj kuželu: ostrý / lineární clamp((dotLF - alpha) / (beta - alpha), 0, 1) / smoothstep
-Materiál - třída Material (ambient, diffuse, specular, shininess) posílaná jako uniform struct material
-Více shader programů - ShaderFactory (vzor Factory), každý objekt má vlastní shader program, ve scéně 4 čtyři různé programy najednou (ambient, Lambert, Phong, Blinn)
-Identifikace objektů (picking) - každý objekt má ID 1-255 zapsané do stencil bufferu, po kliknutí glReadPixels (sbírání dárků, chytání světlušek, výběr řídicích bodů)
-Unproject - glm::unProject z pixelu a hloubky z depth bufferu do světových souřadnic, na místo kliknutí se zasadí strom nebo přesune řídicí bod
-Řešení viditelnosti (Z-buffer) - glEnable(GL_DEPTH_TEST), mazání GL_DEPTH_BUFFER_BIT každý snímek
-Popis a načítání modelů - VBO + VAO s VertexLayout (pozice, normála, barva, uv), modely z hlaviček i .obj přes Assimp (Shrek, Fiona, učebna, zeď)
-Generovaný model loginu - model SKL0067 jako vlastní hlavička login.h, zobrazený jako podpis ve všech scénách
-Bézierová kubika - P(t) = [t^3 t^2 t 1] * A * B^T, derivace [3t^2 2t 1 0] * A * B^T pro tečnu a natočení modelu (scéna 7)
-Spline křivky - BezierSpline z navazujících kubik (3n+1 bodů), přepínání spojitosti C0 / G1 / C1 klávesou C, posouvání řídicích bodů myší
-Instancing - druhé VBO s maticemi instancí, glVertexAttribDivisor, glDrawArraysInstanced, 10000 keřů a 1000 stromů ve 2 draw callech (scéna 2)
+Osvětlovací modely (Lambert, Phong, Blinnův-Phongův) - shadery lambert.frag, phong.frag, blinn.frag, porovnání vedle sebe ve scéně 4. Odlesk se na odvrácené straně nepočítá (dotLN < 0).
+Modelovací transformace - translate, rotate, scale jako samostatné třídy, plus animované (rotace, pohyb po úsečce, pohyb po Bézierově křivce).
+Zobrazovací transformace - kamera přes glm::lookAt(eye, eye + target, up), pohyb WASD a myší, změny posílá scéně přes Observer.
+Projekční transformace - glm::perspective, při změně okna se přepočítá aspect i glViewport.
+Skládání transformací - TransformComposite (M = T * R * S), ve sluneční soustavě (scéna 3) obíhá Měsíc kolem Země a ta kolem Slunce.
+Afinní a projektivní prostor - homogenní souřadnice, bod má w = 1, vektor w = 0, dělení w ve vertex shaderu.
+Normálová matice - transpose(inverse(mat3(M))), počítá se v DrawableObject::draw, u instancí ve vertex shaderu.
+Textury (UV souřadnice, mapování) - načítání přes stb_image, mipmapy, opakování textury přes GL_REPEAT a textureScale. Učebna EB408 (scéna 6), tráva v nočním lese a u trati.
+Skybox - cubemapa, z view matice se odstraní posun, kreslí se první bez zápisu do hloubky.
+Základní typy světel (více světel, bodové, směrové, reflektor) - pole lights[] ve shaderu, bodové světlo s útlumem, směrové světlo, reflektor. Vše v nočním lese (scéna 5).
+Reflektor (baterka) - reflektor připojený na kameru, F zapnutí/vypnutí, G přepíná okraj kužele (ostrý, lineární, plynulý).
+Materiál - ambient, diffuse, specular, shininess, posílá se jako uniform struct.
+Více shader programů - každý objekt má svůj program, vytváří je ShaderFactory. Ve scéně 4 jsou čtyři najednou.
+Identifikace objektů (picking) - ID objektu ve stencil bufferu, čtení přes glReadPixels. Sbírání dárků (scéna 2), chytání světlušek (scéna 5), výběr řídicích bodů (scéna 7).
+Unproject - glm::unProject z pozice myši a hloubky, sázení stromů a pohyb opice v lese, přesun řídicích bodů na trati.
+Řešení viditelnosti (Z-buffer) - GL_DEPTH_TEST.
+Popis a načítání modelů - VBO a VAO, modely ze cvičení z hlaviček, .obj modely přes Assimp (Shrek, Fiona, učebna).
+Generovaný model loginu - login SKL0067 je v každé scéně.
+Bézierova kubika - maticový zápis z přednášky, model se natáčí podle tečny. Vlak na trati (scéna 7).
+Spline křivky - navazující Bézierovy kubiky, klávesou C se přepíná spojitost C0, G1, C1, řídicí body jdou posouvat myší.
+Instancing - glDrawArraysInstanced, 1000 stromů a 10000 keřů v lese (scéna 2).
 
 Nezpracovaná témata
-Malířův algoritmus - viditelnost řešíme jen Z-bufferem
-Skydome - máme pouze skybox
-Fergusonova kubika - pohyb je jen po Bézierových křivkách
+Malířův algoritmus
+Skydome
+Fergusonova kubika
 
 Zpracovaná témata mimo probranou látku
-ImGui - text na obrazovce (počet chycených světlušek, čas, režim spojitosti, FPS)
-Hra se světluškami - 40 světlušek s náhodným pohybem jako bodová světla, chytání kliknutím, cíl 10 (scéna 5)
-Návrhové vzory - Observer (kamera -> scéna), Composite (transformace), Factory (shadery a modely)
+ImGui - zobrazení skóre, času, FPS a režimu spojitosti
+Hra se světluškami - chytání světlušek kliknutím (scéna 5)
+Návrhové vzory - Observer, Composite, Factory
