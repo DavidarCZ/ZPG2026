@@ -154,11 +154,3 @@ void DrawableObject::uploadLights(const std::vector<Light*>& lights)
 	}
 	this->shaderProgram->setUniform("lightCount", count);
 }
-
-DrawableObject& DrawableObject::uniform(const char* name, int value)
-{
-	if (this->shaderProgram != nullptr) {
-		this->shaderProgram->setUniform(name, value);
-	}
-	return *this;
-}

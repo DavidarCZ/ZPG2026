@@ -34,7 +34,6 @@ uniform Light lights[MAX_LIGHTS];
 uniform int lightCount;
 uniform Material material;
 uniform vec3 cameraPosition;
-uniform int clipBackSpecular = 1;
 
 out vec4 fragColor;
 
@@ -77,7 +76,7 @@ void main(void)
 
 		vec3 H = normalize(L + V);
 		float specularFactor = pow(max(dot(N, H), 0.0), material.shininess);
-		if (clipBackSpecular != 0 && NdotL < 0.0) {
+		if (NdotL < 0.0) {
 			specularFactor = 0.0;
 		}
 		vec3 specular = material.specular * specularFactor;

@@ -59,9 +59,6 @@ void Controller::handleKey(GLFWwindow* window, int key, int action)
 	case GLFW_KEY_LEFT:
 		this->app->switchScene(-1);
 		break;
-	case GLFW_KEY_R:
-		this->app->cycleResizeMode();
-		break;
 	case GLFW_KEY_M:
 		this->app->cycleClickMode();
 		break;
@@ -70,9 +67,6 @@ void Controller::handleKey(GLFWwindow* window, int key, int action)
 		break;
 	case GLFW_KEY_G:
 		this->app->cycleFlashlightEdge();
-		break;
-	case GLFW_KEY_0:
-		this->app->setCurrentScene(9);
 		break;
 	default:
 		if (key >= GLFW_KEY_1 && key <= GLFW_KEY_9) {

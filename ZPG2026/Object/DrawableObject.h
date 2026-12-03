@@ -46,8 +46,6 @@ public:
 
 	DrawableObject& texture(const std::string& file, float repeat = 1.0f);
 
-	DrawableObject& uniform(const char* name, int value);
-
 	Material& getMaterial() { return materialValue; }
 	const Transform* getTransform() const { return transforms; }
 

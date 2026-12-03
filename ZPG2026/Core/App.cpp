@@ -123,17 +123,11 @@ void App::printVersionInfo() const
 
 void App::buildScenes()
 {
-	this->scenes.push_back(new TriangleScene());
-	this->scenes.push_back(new BallScene());
-	this->scenes.push_back(new LoginScene());
 	this->scenes.push_back(new ForestScene());
 	this->scenes.push_back(new SolarSystemScene());
 	this->scenes.push_back(new LightingModelsScene());
-	this->scenes.push_back(new NormalsScene());
-	this->scenes.push_back(new SpecularScene());
 	this->scenes.push_back(new NightForestScene());
 	this->scenes.push_back(new ClassroomScene());
-	this->scenes.push_back(new TextureScene());
 	this->scenes.push_back(new TrackScene());
 
 	std::srand(2026);
@@ -144,7 +138,7 @@ void App::buildScenes()
 		this->scenes[i]->build();
 		printf("  %2d: %s\n", i + 1, this->scenes[i]->getName().c_str());
 	}
-	printf("Keys: 1-9 (scene 10 = key 0) or Left/Right arrows switch scenes | WASD + Space/Shift move | RMB look around | wheel zoom | R resize mode | LMB click | M click mode | F flashlight | G flashlight edge | Esc quit\n\n");
+	printf("Keys: 1-6 or Left/Right arrows switch scenes | WASD + Space/Shift move | RMB look around | wheel zoom | LMB click | M click mode | F flashlight | G flashlight edge | Esc quit\n\n");
 }
 
 void App::setCurrentScene(int index)
@@ -281,31 +275,8 @@ void App::resize(int width, int height)
 
 void App::applyFramebufferSize()
 {
-	if (this->resizeMode != ResizeMode::WRONG_VIEWPORT) {
-		glViewport(0, 0, this->framebufferWidth, this->framebufferHeight);
-	}
-	if (this->resizeMode != ResizeMode::WRONG_PROJECTION) {
-		this->camera.updateAspectRatio(static_cast<float>(this->framebufferWidth), static_cast<float>(this->framebufferHeight));
-	}
-}
-
-void App::cycleResizeMode()
-{
-	switch (this->resizeMode) {
-	case ResizeMode::CORRECT:
-		this->resizeMode = ResizeMode::WRONG_PROJECTION;
-		printf("Resize mode: WRONG projection (viewport updated, aspect ratio not)\n");
-		break;
-	case ResizeMode::WRONG_PROJECTION:
-		this->resizeMode = ResizeMode::WRONG_VIEWPORT;
-		printf("Resize mode: WRONG viewport (aspect ratio updated, viewport not)\n");
-		break;
-	case ResizeMode::WRONG_VIEWPORT:
-		this->resizeMode = ResizeMode::CORRECT;
-		printf("Resize mode: CORRECT (viewport and aspect ratio updated)\n");
-		this->applyFramebufferSize();
-		break;
-	}
+	glViewport(0, 0, this->framebufferWidth, this->framebufferHeight);
+	this->camera.updateAspectRatio(static_cast<float>(this->framebufferWidth), static_cast<float>(this->framebufferHeight));
 }
 
 Camera& App::getCamera()

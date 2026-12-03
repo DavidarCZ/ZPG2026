@@ -1,25 +1,25 @@
 Zpracovaná témata
-Osvětlovací modely (Lambert, Phong, Blinnův-Phongův) - shadery lambert.frag, phong.frag, blinn.frag (difuzní max(n.l, 0), zrcadlová složka (r.v)^h resp. (n.h)^h), porovnání vedle sebe ve scéně 6, ořez odlesku z odvrácené strany ve scéně 8
+Osvětlovací modely (Lambert, Phong, Blinnův-Phongův) - shadery lambert.frag, phong.frag, blinn.frag (difuzní max(n.l, 0), zrcadlová složka (r.v)^h resp. (n.h)^h), porovnání vedle sebe ve scéně 3, odlesk na odvrácené straně (n.l < 0) se ořezává
 Modelovací transformace - posun, rotace, změna měřítka (glm::translate/rotate/scale) v listech kompozitu, dynamická rotace, pohyb po přímce a po Bézierově křivce
 Zobrazovací transformace - kamera glm::lookAt(eye, eye + front, up), pohyb WASD a myší (yaw, pitch), view matice se posílá shaderům přes Observer
-Projekční transformace - glm::perspective(fov, aspect, near, far), při změně okna se přepočítá aspect a viewport, klávesa R ukáže chybnou projekci a chybný viewport
-Skládání transformací - návrhový vzor Composite (TransformComposite), na pořadí záleží: T*R točí na místě, R*T obíhá počátek (scéna 1), sluneční soustava přes attachTo (scéna 5)
+Projekční transformace - glm::perspective(fov, aspect, near, far), při změně okna se přepočítá aspect a viewport
+Skládání transformací - návrhový vzor Composite (TransformComposite), na pořadí záleží (T*R točí na místě, R*T obíhá počátek), sluneční soustava přes attachTo, Měsíc obíhá Zemi (scéna 2)
 Afinní a projektivní prostor - body jako vec4(x, y, z, 1), vektory s w = 0, homogenní souřadnice v maticích 4x4, ve shaderu dělení w (worldPosition4.xyz / w)
-Normálová matice - transpose(inverse(mat3(M))), scéna 7 ukazuje chybné M*n vedle správného výpočtu
-Textury (UV souřadnice, mapování) - stb_image, glTexImage2D + mipmapy, GL_REPEAT, každá textura ve své texturovací jednotce, uv * textureScale pro opakování (scéna 11, učebna EB408, tráva)
+Normálová matice - transpose(inverse(mat3(M))), počítá se v C++ a posílá jako uniform normalMatrix (u instancí ve vertex shaderu)
+Textury (UV souřadnice, mapování) - stb_image, glTexImage2D + mipmapy, GL_REPEAT, každá textura ve své texturovací jednotce, uv * textureScale pro opakování (učebna EB408 ve scéně 5, tráva v nočním lese a u trati)
 Skybox - cubemapa ze 6 obrázků, view bez posunu mat4(mat3(view)), kreslí se první bez zápisu do hloubky (glDepthMask)
-Základní typy světel (více světel, bodové, směrové, reflektor) - pole lights[] v shaderu, každé světlo se nahraje samo (polymorfní upload), bodové s útlumem 1/(kc + kl*d + kq*d^2), směrové jen směr, reflektor kužel (scéna 9)
+Základní typy světel (více světel, bodové, směrové, reflektor) - pole lights[] v shaderu, každé světlo se nahraje samo (polymorfní upload), bodové s útlumem 1/(kc + kl*d + kq*d^2), směrové jen směr, reflektor kužel (scéna 4)
 Reflektor (baterka) - SpotLight kopíruje polohu a směr kamery, F zapne/vypne, G přepíná okraj kuželu: ostrý / lineární clamp((dotLF - alpha) / (beta - alpha), 0, 1) / smoothstep
 Materiál - třída Material (ambient, diffuse, specular, shininess) posílaná jako uniform struct material
-Více shader programů - ShaderFactory (vzor Factory), každý objekt má vlastní shader program, ve scéně 2 tři různé programy najednou
+Více shader programů - ShaderFactory (vzor Factory), každý objekt má vlastní shader program, ve scéně 3 čtyři různé programy najednou (ambient, Lambert, Phong, Blinn)
 Identifikace objektů (picking) - každý objekt má ID 1-255 zapsané do stencil bufferu, po kliknutí glReadPixels (sbírání dárků, chytání světlušek, výběr řídicích bodů)
 Unproject - glm::unProject z pixelu a hloubky z depth bufferu do světových souřadnic, na místo kliknutí se zasadí strom nebo přesune řídicí bod
 Řešení viditelnosti (Z-buffer) - glEnable(GL_DEPTH_TEST), mazání GL_DEPTH_BUFFER_BIT každý snímek
 Popis a načítání modelů - VBO + VAO s VertexLayout (pozice, normála, barva, uv), modely z hlaviček i .obj přes Assimp (Shrek, Fiona, učebna, zeď)
-Generovaný model loginu - model SKL0067 jako vlastní hlavička login.h, zobrazený samostatně ve scéně 3 a jako podpis ve všech scénách
-Bézierová kubika - P(t) = [t^3 t^2 t 1] * A * B^T, derivace [3t^2 2t 1 0] * A * B^T pro tečnu a natočení modelu (scéna 12)
+Generovaný model loginu - model SKL0067 jako vlastní hlavička login.h, zobrazený jako podpis ve všech scénách
+Bézierová kubika - P(t) = [t^3 t^2 t 1] * A * B^T, derivace [3t^2 2t 1 0] * A * B^T pro tečnu a natočení modelu (scéna 6)
 Spline křivky - BezierSpline z navazujících kubik (3n+1 bodů), přepínání spojitosti C0 / G1 / C1 klávesou C, posouvání řídicích bodů myší
-Instancing - druhé VBO s maticemi instancí, glVertexAttribDivisor, glDrawArraysInstanced, 10000 keřů a 1000 stromů ve 2 draw callech (scéna 4)
+Instancing - druhé VBO s maticemi instancí, glVertexAttribDivisor, glDrawArraysInstanced, 10000 keřů a 1000 stromů ve 2 draw callech (scéna 1)
 
 Nezpracovaná témata
 Malířův algoritmus - viditelnost řešíme jen Z-bufferem
@@ -28,5 +28,5 @@ Fergusonova kubika - pohyb je jen po Bézierových křivkách
 
 Zpracovaná témata mimo probranou látku
 ImGui - text na obrazovce (počet chycených světlušek, čas, režim spojitosti, FPS)
-Hra se světluškami - 40 světlušek s náhodným pohybem jako bodová světla, chytání kliknutím, cíl 10 (scéna 9)
+Hra se světluškami - 40 světlušek s náhodným pohybem jako bodová světla, chytání kliknutím, cíl 10 (scéna 4)
 Návrhové vzory - Observer (kamera -> scéna), Composite (transformace), Factory (shadery a modely)

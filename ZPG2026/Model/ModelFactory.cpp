@@ -5,8 +5,6 @@
  **/
 #include "ModelFactory.h"
 
-#include "../models/triangle.h"
-#include "../models/rectangle.h"
 #include "../models/plain.h"
 #include "../models/sphere.h"
 #include "../models/suzi_flat.h"
@@ -31,8 +29,6 @@
 Model* ModelFactory::create(Mesh mesh)
 {
 	switch (mesh) {
-	case Mesh::TRIANGLE:	return new Model(triangle, sizeof(triangle) / sizeof(float), VertexLayout::POSITION_NORMAL);
-	case Mesh::RECTANGLE:	return new Model(rectangle, sizeof(rectangle) / sizeof(float), VertexLayout::POSITION_NORMAL);
 	case Mesh::PLAIN:		return new Model(plain, sizeof(plain) / sizeof(float), VertexLayout::POSITION_NORMAL);
 	case Mesh::SPHERE:		return new Model(sphere, sizeof(sphere) / sizeof(float), VertexLayout::POSITION_NORMAL);
 	case Mesh::SUZI_FLAT:	return new Model(suziFlat, sizeof(suziFlat) / sizeof(float), VertexLayout::POSITION_NORMAL);
@@ -52,7 +48,6 @@ Model* ModelFactory::create(Mesh mesh)
 	case Mesh::PLAIN_TEXTURED:	return new Model(plainTextured, sizeof(plainTextured) / sizeof(float), VertexLayout::POSITION_NORMAL_UV);
 	case Mesh::SHREK:			return load("models/shrek.obj");
 	case Mesh::FIONA:			return load("models/fiona.obj");
-	case Mesh::TOILET:			return load("models/toiled.obj");
 	case Mesh::SKYBOX:			return load("models/skybox.obj");
 	case Mesh::WHITEBOARD:		return load("models/Whiteboard.obj");
 	case Mesh::ROOM:			return load("models/EB408.obj");

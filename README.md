@@ -2,13 +2,15 @@
 
 OpenGL project for ZPG (GLFW + GLAD + GLM). Open `ZPG2026.slnx` in Visual Studio and run (working directory is the `ZPG2026` project folder, shaders are loaded by relative paths).
 
-**Controls:** `1`–`9`, `0` (scene 10) or `←`/`→` switch scenes · `W` `A` `S` `D` + `Space`/`Shift` move · hold right mouse button to look around · mouse wheel zoom · left click on the scene · `M` cycle click mode (select / place / path) · `F` flashlight (night forest, key `9`) · `G` flashlight edge (sharp / linear / smooth) · `R` cycle resize mode (correct / wrong projection / wrong viewport) · `Esc` quit
+**Scenes:** `1` forest · `2` solar system · `3` lighting models · `4` night forest · `5` classroom EB408 · `6` track with a Bézier spline
+
+**Controls:** `1`–`6` or `←`/`→` switch scenes · `W` `A` `S` `D` + `Space`/`Shift` move · hold right mouse button to look around · mouse wheel zoom · left click on the scene · `M` cycle click mode (select / place / path) · `F` flashlight (night forest, key `4`) · `G` flashlight edge (sharp / linear / smooth) · `Esc` quit
 
 ## Picking and unProject (cv9)
 
 Every object gets a unique id 1–255 when it is added to a scene (`Scene::add`, the smallest unused number, 0 = background). `Scene::draw` writes the id into the stencil buffer (`glStencilFunc(GL_ALWAYS, id, 0xFF)` with `glStencilOp(GL_KEEP, GL_KEEP, GL_REPLACE)`). A left click is remembered by the `Controller` and processed in `App::processClick` after the scene is drawn and before the buffers are swapped: `glReadPixels` reads the color, depth and stencil value under the cursor, `glm::unProject` turns the pixel and its depth back into world coordinates, and the scene gets `onClick(mode, objectId, worldPosition)`.
 
-The forest (key `4`) reacts to all three modes:
+The forest (key `1`) reacts to all three modes:
 
 - **select** – clicking a red gift collects it, clicking a moving monkey removes it, other objects only print their id
 - **place** – clicking the ground plants a tree at the clicked point
@@ -82,8 +84,7 @@ Transformations compose in the order of the calls, the first is the outermost: `
 - `translate(v)`, `rotate(degrees, axis = Y)`, `scale(v | f)`, `spin(degreesPerSecond, axis = Y)`, `transform(Transform*)`, `attachTo(parent)`
 - `material(Material)`, `color(rgb)`, `shininess(h)`, `vertexColors()`, `treeColors(leaves)`
 - `texture(file, repeat = 1)` – image texture, only for meshes with uv coordinates; `repeat` tiles it
-- `uniform(name, value)` – constant uniform of the object's shader (e.g. `uniform("clipBackSpecular", 0)`)
 
-**Meshes:** `TRIANGLE`, `RECTANGLE`, `PLAIN`, `SPHERE`, `SUZI_FLAT`, `SUZI_SMOOTH`, `TREE`, `BUSHES`, `GIFT`, `LOGIN`, `CLOCK`, `SUN`, `EARTH`, `MOON`, `ROCKET`, with uv: `PLAIN_TEXTURED`, `SHREK`, `FIONA`, `TOILET`, `SKYBOX` – new models go to `Model/ModelFactory` (a header array, or an OBJ/FBX file through `ModelFactory::load`, which uses Assimp).
+**Meshes:** `PLAIN`, `SPHERE`, `SUZI_FLAT`, `SUZI_SMOOTH`, `TREE`, `BUSHES`, `GIFT`, `LOGIN`, `CLOCK`, `SUN`, `EARTH`, `MOON`, `ROCKET`, with uv: `PLAIN_TEXTURED`, `SHREK`, `FIONA`, `SKYBOX`, `WHITEBOARD`, `ROOM`, `DOOR`, `WALL` – new models go to `Model/ModelFactory` (a header array, or an OBJ/FBX file through `ModelFactory::load`, which uses Assimp).
 
-**Shading:** `NORMALS`, `RED`, `GREEN`, `BLUE` (one fixed color, cv2), `CONSTANT`, `AMBIENT`, `LAMBERT`, `PHONG`, `BLINN`, `PHONG_WRONG_NORMALS`, `CLOCK`, `UV` (uv coordinates as color), `SKYBOX` – new shader pairs go to `Shader/ShaderFactory`.
+**Shading:** `NORMALS`, `CONSTANT`, `AMBIENT`, `LAMBERT`, `PHONG`, `BLINN`, `PHONG_INSTANCED`, `CLOCK`, `SKYBOX` – new shader pairs go to `Shader/ShaderFactory`.

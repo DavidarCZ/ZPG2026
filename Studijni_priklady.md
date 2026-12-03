@@ -53,7 +53,7 @@ Značení: `[x, y, z]` bod, `(x, y, z)` vektor, `^` jednotkový vektor, `·` ska
 | (kontrola linkování) | `glGetProgramiv(this->shaderProgramID, GL_LINK_STATUS, &status);` |
 | aplikace se nespustí a vypíše chybu | `catch (const std::exception& error) { fprintf(stderr, "ERROR: %s\n", error.what()); return EXIT_FAILURE; }` |
 
-**Příklad:** chybějící středník v `basic_red.frag` → `ERROR: Shader shaders/basic_red.frag failed to compile:` + text chyby, aplikace skončí.
+**Příklad:** chybějící středník v `basic.frag` → `ERROR: Shader shaders/basic.frag failed to compile:` + text chyby, aplikace skončí.
 
 ---
 
@@ -330,7 +330,7 @@ viditelná půlvýška ve vzdálenosti d:   d · tan(fov/2)
 | `Σ` přes všechna světla | `for (int i = 0; i < lightCount; i++) { ... }` |
 | `Id,i · (…) + Is,i · (…)` pro světlo i | `result += attenuation * lights[i].color * (diffuse + specular);` |
 | `I = Ia·ra + Σ(…)` | `fragColor = vec4(result, 1.0);` |
-| chyba: odlesk na odvrácené straně (cvičení 7) | `if (clipBackSpecular != 0 && NdotL < 0.0) { specularFactor = 0.0; }` |
+| ořez odlesku na odvrácené straně (cvičení 7) | `if (NdotL < 0.0) { specularFactor = 0.0; }` |
 | barva povrchu (vertex color / textura) | `vec3 base = useTexture != 0 ? texture(...).rgb * surfaceColor : surfaceColor;` |
 
 **Blinn-Phong** (`shaders/blinn.frag`):
@@ -361,7 +361,7 @@ viditelná půlvýška ve vzdálenosti d:   d · tan(fov/2)
 ---
 
 ## 14. Normálová matice
-*Přednáška 6 (slajdy 12–19), cvičení 7 · `Object/DrawableObject.cpp`, `shaders/lit.vert`, `shaders/lit_wrong_normals.vert`*
+*Přednáška 6 (slajdy 12–19), cvičení 7 · `Object/DrawableObject.cpp`, `shaders/lit.vert`*
 
 | Přednáška / cvičení | Náš kód |
 |---|---|
@@ -373,7 +373,7 @@ viditelná půlvýška ve vzdálenosti d:   d · tan(fov/2)
 | `mat3 normalMatrix = transpose(inverse(mat3(modelMatrix)));` (na GPU) | `uniform mat3 normalMatrix;` (jen přijmeme hotovou) |
 | `n' = N · n` | `worldNormal = normalMatrix * normal;` |
 | `normalize(...)` | `vec3 N = normalize(worldNormal);` (ve fragment shaderu) |
-| chyba: normála násobená modelovou maticí | `worldNormal = mat3(modelMatrix) * normal;` (`lit_wrong_normals.vert`, scéna 7 vlevo) |
+| chyba: normála násobená modelovou maticí | `worldNormal = mat3(modelMatrix) * normal;` (ukázka byla v commitu cv7 až cv11, `lit_wrong_normals.vert`; při úklidu scén odstraněna) |
 
 Odvození (přednáška 6):
 ```

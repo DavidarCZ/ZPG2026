@@ -9,8 +9,6 @@
 #include <string>
 
 enum class Mesh {
-	TRIANGLE,
-	RECTANGLE,
 	PLAIN,
 	SPHERE,
 	SUZI_FLAT,
@@ -27,7 +25,6 @@ enum class Mesh {
 	PLAIN_TEXTURED,
 	SHREK,
 	FIONA,
-	TOILET,
 	SKYBOX,
 	WHITEBOARD,
 	ROOM,

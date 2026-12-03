@@ -72,9 +72,6 @@
     <ClCompile Include="Object\DrawableObject.cpp">
       <Filter>Object</Filter>
     </ClCompile>
-    <ClCompile Include="Scene\BallScene.cpp">
-      <Filter>Scene</Filter>
-    </ClCompile>
     <ClCompile Include="Scene\ClassroomScene.cpp">
       <Filter>Scene</Filter>
     </ClCompile>
@@ -84,13 +81,7 @@
     <ClCompile Include="Scene\LightingModelsScene.cpp">
       <Filter>Scene</Filter>
     </ClCompile>
-    <ClCompile Include="Scene\LoginScene.cpp">
-      <Filter>Scene</Filter>
-    </ClCompile>
     <ClCompile Include="Scene\NightForestScene.cpp">
-      <Filter>Scene</Filter>
-    </ClCompile>
-    <ClCompile Include="Scene\NormalsScene.cpp">
       <Filter>Scene</Filter>
     </ClCompile>
     <ClCompile Include="Scene\Scene.cpp">
@@ -99,16 +90,7 @@
     <ClCompile Include="Scene\SolarSystemScene.cpp">
       <Filter>Scene</Filter>
     </ClCompile>
-    <ClCompile Include="Scene\SpecularScene.cpp">
-      <Filter>Scene</Filter>
-    </ClCompile>
-    <ClCompile Include="Scene\TextureScene.cpp">
-      <Filter>Scene</Filter>
-    </ClCompile>
     <ClCompile Include="Scene\TrackScene.cpp">
-      <Filter>Scene</Filter>
-    </ClCompile>
-    <ClCompile Include="Scene\TriangleScene.cpp">
       <Filter>Scene</Filter>
     </ClCompile>
     <ClCompile Include="Shader\Shader.cpp">
@@ -207,9 +189,6 @@
     <ClInclude Include="Patterns\Observer.h">
       <Filter>Patterns</Filter>
     </ClInclude>
-    <ClInclude Include="Scene\BallScene.h">
-      <Filter>Scene</Filter>
-    </ClInclude>
     <ClInclude Include="Scene\ClassroomScene.h">
       <Filter>Scene</Filter>
     </ClInclude>
@@ -219,13 +198,7 @@
     <ClInclude Include="Scene\LightingModelsScene.h">
       <Filter>Scene</Filter>
     </ClInclude>
-    <ClInclude Include="Scene\LoginScene.h">
-      <Filter>Scene</Filter>
-    </ClInclude>
     <ClInclude Include="Scene\NightForestScene.h">
-      <Filter>Scene</Filter>
-    </ClInclude>
-    <ClInclude Include="Scene\NormalsScene.h">
       <Filter>Scene</Filter>
     </ClInclude>
     <ClInclude Include="Scene\Scene.h">
@@ -237,16 +210,7 @@
     <ClInclude Include="Scene\SolarSystemScene.h">
       <Filter>Scene</Filter>
     </ClInclude>
-    <ClInclude Include="Scene\SpecularScene.h">
-      <Filter>Scene</Filter>
-    </ClInclude>
-    <ClInclude Include="Scene\TextureScene.h">
-      <Filter>Scene</Filter>
-    </ClInclude>
     <ClInclude Include="Scene\TrackScene.h">
-      <Filter>Scene</Filter>
-    </ClInclude>
-    <ClInclude Include="Scene\TriangleScene.h">
       <Filter>Scene</Filter>
     </ClInclude>
     <ClInclude Include="Shader\Shader.h">
@@ -380,15 +344,6 @@
     <None Include="shaders\basic.vert">
       <Filter>shaders\vertex</Filter>
     </None>
-    <None Include="shaders\basic_blue.frag">
-      <Filter>shaders\fragment</Filter>
-    </None>
-    <None Include="shaders\basic_green.frag">
-      <Filter>shaders\fragment</Filter>
-    </None>
-    <None Include="shaders\basic_red.frag">
-      <Filter>shaders\fragment</Filter>
-    </None>
     <None Include="shaders\blinn.frag">
       <Filter>shaders\fragment</Filter>
     </None>
@@ -410,9 +365,6 @@
     <None Include="shaders\lit_instanced.vert">
       <Filter>shaders\vertex</Filter>
     </None>
-    <None Include="shaders\lit_wrong_normals.vert">
-      <Filter>shaders\vertex</Filter>
-    </None>
     <None Include="shaders\phong.frag">
       <Filter>shaders\fragment</Filter>
     </None>
@@ -421,9 +373,6 @@
     </None>
     <None Include="shaders\skybox.vert">
       <Filter>shaders\vertex</Filter>
-    </None>
-    <None Include="shaders\uv.frag">
-      <Filter>shaders\fragment</Filter>
     </None>
   </ItemGroup>
   </Project>

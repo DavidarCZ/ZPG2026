@@ -5,7 +5,7 @@
  **/
 #include "LightingModelsScene.h"
 
-LightingModelsScene::LightingModelsScene() : Scene("Lighting models - ambient | lambert / phong | blinn, key R = resize mode (cv6-7)")
+LightingModelsScene::LightingModelsScene() : Scene("Lighting models - ambient | lambert / phong | blinn (cv6-7)")
 {
 }
 

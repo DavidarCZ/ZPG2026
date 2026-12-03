@@ -15,12 +15,6 @@
 #include "Camera.h"
 #include "../Scene/Scenes.h"
 
-enum class ResizeMode {
-	CORRECT,
-	WRONG_PROJECTION,
-	WRONG_VIEWPORT
-};
-
 class App
 {
 	public:
@@ -31,7 +25,6 @@ class App
 		void setCurrentScene(int index);
 		void switchScene(int step);
 		void resize(int width, int height);
-		void cycleResizeMode();
 		void cycleClickMode();
 		void toggleFlashlight();
 		void cycleFlashlightEdge();
@@ -52,7 +45,6 @@ class App
 		std::vector<Scene*> scenes;
 		Scene* currentScene = nullptr;
 		int currentSceneIndex = 0;
-		ResizeMode resizeMode = ResizeMode::CORRECT;
 		int framebufferWidth = 0;
 		int framebufferHeight = 0;
 		ClickMode clickMode = ClickMode::SELECT;

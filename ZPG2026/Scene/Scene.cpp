@@ -47,7 +47,7 @@ void Scene::draw()
 void Scene::onClick(ClickMode mode, int objectId, const glm::vec3& worldPosition)
 {
 	if (mode != ClickMode::SELECT) {
-		printf("This scene does not support placing objects, try the forest (key 4).\n");
+		printf("This scene does not support placing objects, try the forest (key 1).\n");
 	}
 	else if (find(objectId)) {
 		printf("Selected object id %d\n", objectId);
@@ -190,7 +190,7 @@ void Scene::addFlashlight()
 void Scene::toggleFlashlight()
 {
 	if (!flashlight) {
-		printf("This scene has no flashlight, try the night forest (key 9).\n");
+		printf("This scene has no flashlight, try the night forest (key 4).\n");
 		return;
 	}
 	flashlight->setEnabled(!flashlight->isEnabled());
@@ -200,7 +200,7 @@ void Scene::toggleFlashlight()
 void Scene::cycleFlashlightEdge()
 {
 	if (!flashlight) {
-		printf("This scene has no flashlight, try the night forest (key 9).\n");
+		printf("This scene has no flashlight, try the night forest (key 4).\n");
 		return;
 	}
 	switch (flashlight->getEdge()) {
