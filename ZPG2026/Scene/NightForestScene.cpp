@@ -8,10 +8,10 @@
 #include <imgui.h>
 #include <cstdio>
 
-const int FIREFLY_COUNT = 40;
-const int FIREFLY_GOAL = 10;
+const int FIREFLY_COUNT = 20;
+const int FIREFLY_GOAL = 4;
 
-NightForestScene::NightForestScene() : Scene("Night forest - catch 10 fireflies by clicking, lamps, flashlight F, edge G (cv7, cv10)")
+NightForestScene::NightForestScene() : Scene("Night forest - catch 4 fireflies by clicking, lamps, flashlight F, edge G (cv7, cv10)")
 {
 }
 
