@@ -9,6 +9,8 @@
 #include <string>
 
 enum class Mesh {
+	TRIANGLE,
+	RECTANGLE,
 	PLAIN,
 	SPHERE,
 	SUZI_FLAT,

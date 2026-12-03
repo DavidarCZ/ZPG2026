@@ -5,6 +5,8 @@
  **/
 #include "ModelFactory.h"
 
+#include "../models/triangle.h"
+#include "../models/rectangle.h"
 #include "../models/plain.h"
 #include "../models/sphere.h"
 #include "../models/suzi_flat.h"
@@ -29,6 +31,8 @@
 Model* ModelFactory::create(Mesh mesh)
 {
 	switch (mesh) {
+	case Mesh::TRIANGLE:	return new Model(triangle, sizeof(triangle) / sizeof(float), VertexLayout::POSITION_NORMAL);
+	case Mesh::RECTANGLE:	return new Model(rectangle, sizeof(rectangle) / sizeof(float), VertexLayout::POSITION_NORMAL);
 	case Mesh::PLAIN:		return new Model(plain, sizeof(plain) / sizeof(float), VertexLayout::POSITION_NORMAL);
 	case Mesh::SPHERE:		return new Model(sphere, sizeof(sphere) / sizeof(float), VertexLayout::POSITION_NORMAL);
 	case Mesh::SUZI_FLAT:	return new Model(suziFlat, sizeof(suziFlat) / sizeof(float), VertexLayout::POSITION_NORMAL);

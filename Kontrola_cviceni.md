@@ -7,7 +7,7 @@ Postup: bereme jedno cvičení po druhém. U každého bodu je:
 
 Klávesy: `1`–`9`, `0` scény · `←` `→` přepínání · `WASD` + `Space`/`Shift` pohyb · pravé tlačítko = rozhlížení · kolečko = zoom · `R` resize režim · `M` režim kliknutí · `F` baterka · `Esc` konec.
 
-> **Pozor:** kontrola popisuje stav projektu v době jednotlivých cvičení (12 scén). Při úklidu scén jsme odstranili testovací scény (trojúhelník, základy, login, normály, odlesk, textury), klávesy `R` a `0` a chybné varianty shaderů. Dnes má projekt 6 scén: `1` les, `2` sluneční soustava, `3` osvětlovací modely, `4` noční les, `5` učebna, `6` trať. Testy k odstraněným scénám jdou ověřit jen v commitech cv2 až cv11 na větvi `lekce`.
+> **Pozor:** kontrola popisuje stav projektu v době jednotlivých cvičení (12 scén). Při úklidu scén jsme odstranili testovací scény (trojúhelníky T·R / R·T, login, normály, odlesk, textury), tři barevné shadery, klávesy `R` a `0` a chybné varianty shaderů. Dnes má projekt 7 scén: `1` základy (trojúhelník, čtverec, koule), `2` les, `3` sluneční soustava, `4` osvětlovací modely, `5` noční les, `6` učebna, `7` trať. Testy k odstraněným scénám jdou ověřit jen v commitech cv2 až cv11 na větvi `lekce`.
 
 ---
 

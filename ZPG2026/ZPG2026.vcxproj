@@ -170,6 +170,7 @@
     <ClCompile Include="Model\Model.cpp" />
     <ClCompile Include="Model\ModelFactory.cpp" />
     <ClCompile Include="Object\DrawableObject.cpp" />
+    <ClCompile Include="Scene\BallScene.cpp" />
     <ClCompile Include="Scene\ClassroomScene.cpp" />
     <ClCompile Include="Scene\ForestScene.cpp" />
     <ClCompile Include="Scene\LightingModelsScene.cpp" />
@@ -211,6 +212,7 @@
     <ClInclude Include="Object\InstancedObject.h" />
     <ClInclude Include="Patterns\Observable.h" />
     <ClInclude Include="Patterns\Observer.h" />
+    <ClInclude Include="Scene\BallScene.h" />
     <ClInclude Include="Scene\ClassroomScene.h" />
     <ClInclude Include="Scene\ForestScene.h" />
     <ClInclude Include="Scene\LightingModelsScene.h" />

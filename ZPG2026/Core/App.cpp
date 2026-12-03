@@ -123,6 +123,7 @@ void App::printVersionInfo() const
 
 void App::buildScenes()
 {
+	this->scenes.push_back(new BallScene());
 	this->scenes.push_back(new ForestScene());
 	this->scenes.push_back(new SolarSystemScene());
 	this->scenes.push_back(new LightingModelsScene());
@@ -138,7 +139,7 @@ void App::buildScenes()
 		this->scenes[i]->build();
 		printf("  %2d: %s\n", i + 1, this->scenes[i]->getName().c_str());
 	}
-	printf("Keys: 1-6 or Left/Right arrows switch scenes | WASD + Space/Shift move | RMB look around | wheel zoom | LMB click | M click mode | F flashlight | G flashlight edge | Esc quit\n\n");
+	printf("Keys: 1-7 or Left/Right arrows switch scenes | WASD + Space/Shift move | RMB look around | wheel zoom | LMB click | M click mode | F flashlight | G flashlight edge | Esc quit\n\n");
 }
 
 void App::setCurrentScene(int index)

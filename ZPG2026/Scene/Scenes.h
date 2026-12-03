@@ -5,6 +5,7 @@
  **/
 #pragma once
 
+#include "BallScene.h"
 #include "ForestScene.h"
 #include "SolarSystemScene.h"
 #include "LightingModelsScene.h"

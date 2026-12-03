@@ -72,6 +72,9 @@
     <ClCompile Include="Object\DrawableObject.cpp">
       <Filter>Object</Filter>
     </ClCompile>
+    <ClCompile Include="Scene\BallScene.cpp">
+      <Filter>Scene</Filter>
+    </ClCompile>
     <ClCompile Include="Scene\ClassroomScene.cpp">
       <Filter>Scene</Filter>
     </ClCompile>
@@ -188,6 +191,9 @@
     </ClInclude>
     <ClInclude Include="Patterns\Observer.h">
       <Filter>Patterns</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene\BallScene.h">
+      <Filter>Scene</Filter>
     </ClInclude>
     <ClInclude Include="Scene\ClassroomScene.h">
       <Filter>Scene</Filter>
